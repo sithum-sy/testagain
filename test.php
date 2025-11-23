@@ -10,3 +10,4 @@ expenses(150);
 echo " " . $house_rent;
 
 #this is a comment
+#this is also comment
