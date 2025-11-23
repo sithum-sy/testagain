@@ -1,0 +1,362 @@
+{
+  "introduction": {
+    "title": "PHP Development Tools",
+    "description": "Professional tools to improve code quality, maintain standards, and generate documentation automatically.",
+    "tools": [
+      {
+        "name": "PHP CodeSniffer",
+        "icon": "🔍",
+        "purpose": "Detects and fixes coding standard violations",
+        "commands": "phpcs (detect) & phpcbf (fix)"
+      },
+      {
+        "name": "PHPDocumentor",
+        "icon": "📚",
+        "purpose": "Generates documentation from code comments",
+        "commands": "phpdoc (generate docs)"
+      }
+    ]
+  },
+  "phpcs": {
+    "title": "PHP CodeSniffer",
+    "subtitle": "Detect and Fix Coding Standard Violations",
+    "what": "PHP CodeSniffer is a tool that detects violations of coding standards (like PSR-12) and can automatically fix them. It consists of two main commands: phpcs (detect) and phpcbf (fix).",
+    "features": [
+      {
+        "title": "Detect Violations",
+        "description": "Scan PHP files to find coding standard violations",
+        "icon": "🔍",
+        "example": "Finds spacing, naming, and formatting issues"
+      },
+      {
+        "title": "Auto-Fix Code",
+        "description": "Automatically fix fixable violations",
+        "icon": "🔧",
+        "example": "Fixes indentation, spacing, brace placement"
+      },
+      {
+        "title": "Multiple Standards",
+        "description": "Support for PSR-1, PSR-12, PEAR, Zend",
+        "icon": "📋",
+        "example": "Choose the standard that fits your project"
+      },
+      {
+        "title": "Custom Rules",
+        "description": "Create custom coding standards via XML",
+        "icon": "⚙️",
+        "example": "Define your team's specific rules"
+      },
+      {
+        "title": "Detailed Reports",
+        "description": "Multiple report formats available",
+        "icon": "📊",
+        "example": "Summary, full, JSON, XML, CSV formats"
+      },
+      {
+        "title": "CI/CD Integration",
+        "description": "Works with automated build pipelines",
+        "icon": "🚀",
+        "example": "GitHub Actions, GitLab CI, Jenkins"
+      }
+    ],
+    "installation": {
+      "title": "How to Install",
+      "methods": [
+        {
+          "name": "Composer (Recommended)",
+          "steps": [
+            "composer global require \"squizlabs/php_codesniffer=*\"",
+            "# Or install in project:",
+            "composer require --dev squizlabs/php_codesniffer"
+          ],
+          "note": "Composer is the easiest and most common method"
+        },
+        {
+          "name": "PHAR Download",
+          "steps": [
+            "curl -OL https://squizlabs.github.io/PHP_CodeSniffer/phpcs.phar",
+            "curl -OL https://squizlabs.github.io/PHP_CodeSniffer/phpcbf.phar",
+            "chmod +x phpcs.phar phpcbf.phar"
+          ],
+          "note": "Standalone files, no Composer needed"
+        },
+        {
+          "name": "Verify Installation",
+          "steps": [
+            "phpcs --version",
+            "phpcbf --version"
+          ],
+          "note": "Should display version number if installed correctly"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "phpcs --version",
+        "description": "Check installed version",
+        "output": "PHP_CodeSniffer version 3.7.2"
+      },
+      {
+        "command": "phpcs -i",
+        "description": "List available coding standards",
+        "output": "PSR1, PSR2, PSR12, PEAR, Zend, Squiz, MySource"
+      },
+      {
+        "command": "phpcs --standard=PSR12 file.php",
+        "description": "Check a single file against PSR-12",
+        "output": "Scans file and shows violations line by line"
+      },
+      {
+        "command": "phpcs --standard=PSR12 src/",
+        "description": "Check entire directory",
+        "output": "Recursively scans all PHP files in folder"
+      },
+      {
+        "command": "phpcbf --standard=PSR12 file.php",
+        "description": "Auto-fix violations in a file",
+        "output": "Automatically fixes spacing, braces, indentation"
+      },
+      {
+        "command": "phpcs --report=summary src/",
+        "description": "Show summary report only",
+        "output": "Displays totals, not line-by-line details"
+      },
+      {
+        "command": "phpcs --colors src/",
+        "description": "Enable colored output",
+        "output": "Errors in red, warnings in yellow"
+      },
+      {
+        "command": "phpcs --config-set default_standard PSR12",
+        "description": "Set default coding standard",
+        "output": "Now phpcs uses PSR12 without --standard flag"
+      }
+    ],
+    "example": {
+      "bad_code": "<?php\nclass myClass {\n    private $user_name;\n    function getUserName(){\n        if($this->user_name==\"\"){\n            return \"Guest\";\n        }\n        return $this->user_name;\n    }\n}",
+      "violations": [
+        "Line 2: Class name 'myClass' not in PascalCase",
+        "Line 2: Opening brace should be on new line",
+        "Line 3: Property '$user_name' not in camelCase",
+        "Line 4: Missing visibility modifier on method",
+        "Line 4: Opening brace should be on new line",
+        "Line 5: Expected 1 space after IF keyword",
+        "Line 5: No space around == operator"
+      ],
+      "fixed_code": "<?php\n\nclass MyClass\n{\n    private $userName;\n\n    public function getUserName()\n    {\n        if ($this->userName == \"\") {\n            return \"Guest\";\n        }\n        return $this->userName;\n    }\n}",
+      "fixes_applied": [
+        "✓ Class name changed to PascalCase: MyClass",
+        "✓ Opening braces moved to new lines",
+        "✓ Property renamed to camelCase: $userName",
+        "✓ Added public visibility to method",
+        "✓ Added space after IF keyword",
+        "✓ Added spacing around operators",
+        "✓ Added blank lines for readability"
+      ]
+    },
+    "config": {
+      "title": "Configuration File (phpcs.xml)",
+      "description": "Create this file in your project root to avoid typing options every time",
+      "code": "<?xml version=\"1.0\"?>\n<ruleset name=\"My Project\">\n    <description>Coding standards</description>\n\n    <!-- Use PSR-12 standard -->\n    <rule ref=\"PSR12\"/>\n\n    <!-- Folders to check -->\n    <file>src</file>\n    <file>app</file>\n\n    <!-- Folders to ignore -->\n    <exclude-pattern>*/vendor/*</exclude-pattern>\n    <exclude-pattern>*/cache/*</exclude-pattern>\n\n    <!-- Show colors and progress -->\n    <arg name=\"colors\"/>\n    <arg value=\"p\"/>\n</ruleset>",
+      "usage": "Once created, just run 'phpcs' - it auto-uses the config"
+    }
+  },
+  "phpdoc": {
+    "title": "PHPDocumentor",
+    "subtitle": "Generate Professional Documentation Automatically",
+    "what": "PHPDocumentor reads your PHP code and DocBlock comments to generate beautiful HTML documentation automatically. It creates searchable, browsable docs with class diagrams and API references.",
+    "features": [
+      {
+        "title": "Auto Documentation",
+        "description": "Generate HTML docs from your code",
+        "icon": "📖",
+        "example": "Creates full API documentation automatically"
+      },
+      {
+        "title": "DocBlock Support",
+        "description": "Reads @param, @return, @throws tags",
+        "icon": "📝",
+        "example": "Extracts information from comments"
+      },
+      {
+        "title": "Beautiful Templates",
+        "description": "Professional themes included",
+        "icon": "🎨",
+        "example": "Clean, modern, and responsive designs"
+      },
+      {
+        "title": "Class Diagrams",
+        "description": "Visual class relationships",
+        "icon": "📊",
+        "example": "Shows inheritance and dependencies"
+      },
+      {
+        "title": "Search Function",
+        "description": "Built-in search in generated docs",
+        "icon": "🔎",
+        "example": "Find classes, methods, properties quickly"
+      },
+      {
+        "title": "Multiple Formats",
+        "description": "Export as HTML, XML, or PDF",
+        "icon": "📄",
+        "example": "Choose the format you need"
+      }
+    ],
+    "installation": {
+      "title": "How to Install",
+      "methods": [
+        {
+          "name": "PHAR Download (Easiest)",
+          "steps": [
+            "wget https://phpdoc.org/phpDocumentor.phar",
+            "# Or on Windows:",
+            "curl -O https://phpdoc.org/phpDocumentor.phar",
+            "php phpDocumentor.phar --version"
+          ],
+          "note": "Standalone file, ready to use immediately"
+        },
+        {
+          "name": "Composer",
+          "steps": [
+            "composer require --dev phpdocumentor/phpdocumentor",
+            "vendor/bin/phpdoc --version"
+          ],
+          "note": "Install as project dependency"
+        },
+        {
+          "name": "Docker (No Installation)",
+          "steps": [
+            "docker pull phpdoc/phpdoc",
+            "docker run --rm -v $(pwd):/data phpdoc/phpdoc"
+          ],
+          "note": "Run without installing PHP locally"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "phpdoc --version",
+        "description": "Check installed version",
+        "output": "phpDocumentor v3.x.x"
+      },
+      {
+        "command": "phpdoc -d src/ -t docs/",
+        "description": "Generate docs from src/ to docs/",
+        "output": "Creates HTML documentation in docs folder"
+      },
+      {
+        "command": "phpdoc -d . -t docs/ -i vendor/",
+        "description": "Generate docs, ignore vendor folder",
+        "output": "Excludes third-party code from docs"
+      },
+      {
+        "command": "phpdoc --template=clean",
+        "description": "Use clean template theme",
+        "output": "Generates docs with clean theme"
+      },
+      {
+        "command": "phpdoc -d src/ -t docs/ --title=\"My API\"",
+        "description": "Set custom documentation title",
+        "output": "Documentation titled 'My API'"
+      }
+    ],
+    "docblock": {
+      "title": "DocBlock Comment Examples",
+      "description": "Properly formatted comments that PHPDocumentor can parse",
+      "examples": [
+        {
+          "type": "Class Documentation",
+          "code": "<?php\n\n/**\n * User model class\n *\n * Handles user data and authentication\n *\n * @author John Doe <john@example.com>\n * @version 1.0.0\n * @package App\\Models\n */\nclass User\n{\n    // Class code\n}"
+        },
+        {
+          "type": "Method Documentation",
+          "code": "<?php\n\n/**\n * Get user by email address\n *\n * @param string $email User's email\n * @param bool $active Only active users\n * @return User|null User object or null\n * @throws InvalidArgumentException\n */\npublic function findByEmail($email, $active = true)\n{\n    // Method code\n}"
+        },
+        {
+          "type": "Property Documentation",
+          "code": "<?php\n\n/**\n * User's full name\n *\n * @var string\n */\nprivate $fullName;\n\n/**\n * User's email address\n *\n * @var string\n */\nprivate $email;"
+        }
+      ],
+      "tags": [
+        "@param - Describes a method parameter",
+        "@return - Describes the return value",
+        "@throws - Documents exceptions thrown",
+        "@var - Describes a property type",
+        "@author - Code author information",
+        "@version - Version number",
+        "@package - Namespace/package name",
+        "@deprecated - Marks deprecated code",
+        "@see - References related code",
+        "@link - External URL reference"
+      ]
+    },
+    "example": {
+      "title": "Complete Example",
+      "code": "<?php\n\nnamespace App\\Models;\n\n/**\n * User model representing a system user\n *\n * This class handles user data, authentication,\n * and user-related operations.\n *\n * @author Jane Developer <jane@example.com>\n * @version 2.0.0\n * @package App\\Models\n */\nclass User\n{\n    /**\n     * User's unique identifier\n     *\n     * @var int\n     */\n    private $id;\n\n    /**\n     * User's email address\n     *\n     * @var string\n     */\n    private $email;\n\n    /**\n     * Find user by ID\n     *\n     * @param int $id User ID\n     * @return User|null User object or null\n     * @throws \\Exception If ID is invalid\n     */\n    public function findById($id)\n    {\n        if ($id <= 0) {\n            throw new \\Exception('Invalid ID');\n        }\n        // Database query here\n        return $this;\n    }\n\n    /**\n     * Get user's email\n     *\n     * @return string Email address\n     */\n    public function getEmail()\n    {\n        return $this->email;\n    }\n}",
+      "generated": "PHPDocumentor will create:\n• Class overview page with description\n• List of all properties with types\n• List of all methods with parameters\n• Searchable API reference\n• Class inheritance diagram\n• Namespace hierarchy",
+      "output_files": [
+        "index.html - Main documentation page",
+        "classes/App.Models.User.html - User class page",
+        "namespaces/App.Models.html - Namespace page",
+        "graphs/classes.html - Class diagrams",
+        "search.html - Search functionality"
+      ]
+    },
+    "config": {
+      "title": "Configuration File (phpdoc.xml)",
+      "description": "Create this file for consistent documentation generation",
+      "code": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<phpdocumentor>\n    <title>My Project API</title>\n    <paths>\n        <output>docs/</output>\n    </paths>\n    <version number=\"1.0.0\">\n        <folder>src</folder>\n    </version>\n</phpdocumentor>",
+      "usage": "Run 'phpdoc' and it will use this configuration automatically"
+    }
+  },
+  "workflow": {
+    "title": "Typical Development Workflow",
+    "steps": [
+      {
+        "step": 1,
+        "action": "Write your PHP code",
+        "description": "Create classes, methods with DocBlock comments"
+      },
+      {
+        "step": 2,
+        "action": "Check coding standards",
+        "command": "phpcs --standard=PSR12 src/",
+        "description": "Find violations of coding standards"
+      },
+      {
+        "step": 3,
+        "action": "Auto-fix violations",
+        "command": "phpcbf --standard=PSR12 src/",
+        "description": "Automatically fix what can be fixed"
+      },
+      {
+        "step": 4,
+        "action": "Fix remaining issues manually",
+        "description": "Address violations that need manual fixes"
+      },
+      {
+        "step": 5,
+        "action": "Verify all standards met",
+        "command": "phpcs --standard=PSR12 src/",
+        "description": "Should show no errors or warnings"
+      },
+      {
+        "step": 6,
+        "action": "Generate documentation",
+        "command": "phpdoc -d src/ -t docs/",
+        "description": "Create API documentation from your code"
+      },
+      {
+        "step": 7,
+        "action": "Review documentation",
+        "description": "Open docs/index.html in browser to verify"
+      },
+      {
+        "step": 8,
+        "action": "Commit to repository",
+        "description": "Code is clean and documented, ready to commit!"
+      }
+    ]
+  }
+}

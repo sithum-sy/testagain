@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX HTTP Status Codes Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .intro {
+            background-color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+        button {
+            padding: 15px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        .btn-success { background-color: #4CAF50; color: white; }
+        .btn-info { background-color: #2196F3; color: white; }
+        .btn-warning { background-color: #FF9800; color: white; }
+        .btn-danger { background-color: #f44336; color: white; }
+        
+        #result {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            min-height: 100px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .status-info {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 5px solid;
+        }
+        .status-200, .status-201 { 
+            background-color: #e8f5e9; 
+            border-left-color: #4CAF50;
+        }
+        .status-400, .status-403, .status-404 { 
+            background-color: #fff3e0; 
+            border-left-color: #FF9800;
+        }
+        .status-500 { 
+            background-color: #ffebee; 
+            border-left-color: #f44336;
+        }
+        .status-code {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+        .reference-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .dropdown-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .dropdown-group {
+            text-align: center;
+        }
+        .dropdown-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        select {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        select:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+        #xmlResult {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            border-left: 4px solid #2196F3;
+            min-height: 50px;
+        }
+        .code-badge {
+            display: inline-block;
+            background-color: #2196F3;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>HTTP Status Codes - AJAX Demo</h1>
+
+    <div class="intro">
+        <p><strong>What are HTTP Status Codes?</strong></p>
+        <p>HTTP status codes are three-digit numbers returned by a server in response to a client's request. 
+           They indicate whether the request was successful or if an error occurred.</p>
+        <p>Click the buttons below to see different status codes in action!</p>
+    </div>
+
+    <!-- Buttons to trigger different status codes -->
+    <div class="button-grid">
+        <button class="btn-success" onclick="testStatusCode(200)">200 - OK</button>
+        <button class="btn-info" onclick="testStatusCode(201)">201 - Created</button>
+        <button class="btn-warning" onclick="testStatusCode(400)">400 - Bad Request</button>
+        <button class="btn-warning" onclick="testStatusCode(403)">403 - Forbidden</button>
+        <button class="btn-warning" onclick="testStatusCode(404)">404 - Not Found</button>
+        <button class="btn-danger" onclick="testStatusCode(500)">500 - Server Error</button>
+    </div>
+
+    <!-- Display area for results -->
+    <div id="result">
+        <p>Click any button above to see how AJAX handles different HTTP status codes.</p>
+    </div>
+
+    <!-- Status Code Reference Section -->
+    <div class="reference-section">
+        <h2>HTTP Status Code Reference (from XML)</h2>
+        <p>Select a status code from any category below to see its details loaded from an XML file:</p>
+        
+        <div class="dropdown-container">
+            <!-- 1xx Informational -->
+            <div class="dropdown-group">
+                <label>1xx - Informational</label>
+                <select id="dropdown1xx" onchange="loadStatusFromXML(this.value)">
+                    <option value="">Select...</option>
+                </select>
+            </div>
+            
+            <!-- 2xx Success -->
+            <div class="dropdown-group">
+                <label>2xx - Success</label>
+                <select id="dropdown2xx" onchange="loadStatusFromXML(this.value)">
+                    <option value="">Select...</option>
+                </select>
+            </div>
+            
+            <!-- 3xx Redirection -->
+            <div class="dropdown-group">
+                <label>3xx - Redirection</label>
+                <select id="dropdown3xx" onchange="loadStatusFromXML(this.value)">
+                    <option value="">Select...</option>
+                </select>
+            </div>
+            
+            <!-- 4xx Client Error -->
+            <div class="dropdown-group">
+                <label>4xx - Client Error</label>
+                <select id="dropdown4xx" onchange="loadStatusFromXML(this.value)">
+                    <option value="">Select...</option>
+                </select>
+            </div>
+            
+            <!-- 5xx Server Error -->
+            <div class="dropdown-group">
+                <label>5xx - Server Error</label>
+                <select id="dropdown5xx" onchange="loadStatusFromXML(this.value)">
+                    <option value="">Select...</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- Display area for XML results -->
+        <div id="xmlResult">
+            <p><em>Select a status code from the dropdowns above to view details...</em></p>
+        </div>
+    </div>
+
+    <script>
+        // Function to test different HTTP status codes using AJAX
+        function testStatusCode(code) {
+            // Show loading message
+            document.getElementById('result').innerHTML = '<p class="loading">Loading...</p>';
+
+            // Step 1: Create XMLHttpRequest object
+            var xhr = new XMLHttpRequest();
+
+            // Step 2: Set up the callback function for when request completes
+            xhr.onreadystatechange = function() {
+                // readyState 4 means the request is complete
+                if (xhr.readyState == 4) {
+                    
+                    // Get the actual HTTP status code returned by server
+                    var statusCode = xhr.status;
+                    var statusText = xhr.statusText;
+                    
+                    // Variable to store our HTML output
+                    var output = '';
+                    
+                    // Check if we got a successful response (status 200-299)
+                    if (statusCode >= 200 && statusCode < 300) {
+                        // Parse the JSON response
+                        var response = JSON.parse(xhr.responseText);
+                        
+                        // Display success status
+                        output = '<div class="status-info status-' + statusCode + '">';
+                        output += '<div class="status-code">✓ Status Code: ' + statusCode + ' ' + statusText + '</div>';
+                        output += '<p><strong>Message:</strong> ' + response.message + '</p>';
+                        output += '<p><strong>Description:</strong> ' + response.description + '</p>';
+                        output += '</div>';
+                        
+                    } else {
+                        // Handle error status codes (400-599)
+                        // Even though it's an "error", we can still get the response text
+                        var response = JSON.parse(xhr.responseText);
+                        
+                        // Display error status
+                        output = '<div class="status-info status-' + statusCode + '">';
+                        output += '<div class="status-code">✗ Status Code: ' + statusCode + ' ' + statusText + '</div>';
+                        output += '<p><strong>Message:</strong> ' + response.message + '</p>';
+                        output += '<p><strong>Description:</strong> ' + response.description + '</p>';
+                        output += '</div>';
+                    }
+                    
+                    // Add technical details
+                    output += '<hr>';
+                    output += '<p><strong>Technical Details:</strong></p>';
+                    output += '<p>• readyState: ' + xhr.readyState + ' (4 = complete)</p>';
+                    output += '<p>• status: ' + xhr.status + '</p>';
+                    output += '<p>• statusText: ' + xhr.statusText + '</p>';
+                    
+                    // Display the result
+                    document.getElementById('result').innerHTML = output;
+                }
+            };
+
+            // Step 3: Open the connection
+            // Send GET request to our PHP script with the status code as parameter
+            xhr.open('GET', 'status_handler.php?code=' + code, true);
+
+            // Step 4: Send the request
+            xhr.send();
+        }
+
+        // Global variable to store XML data once loaded
+        var xmlData = null;
+
+        // Function to load and populate dropdowns from XML file
+        function loadXMLData() {
+            // Create XMLHttpRequest object
+            var xhr = new XMLHttpRequest();
+            
+            // Set up callback for when XML is loaded
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    // Parse the XML response
+                    xmlData = xhr.responseXML;
+                    
+                    // Get all categories from XML
+                    var categories = xmlData.getElementsByTagName('category');
+                    
+                    // Loop through each category (1xx, 2xx, 3xx, 4xx, 5xx)
+                    for (var i = 0; i < categories.length; i++) {
+                        var category = categories[i];
+                        var categoryName = category.getAttribute('name');
+                        
+                        // Determine which dropdown to populate based on category
+                        var dropdownId = '';
+                        if (categoryName.startsWith('1xx')) dropdownId = 'dropdown1xx';
+                        else if (categoryName.startsWith('2xx')) dropdownId = 'dropdown2xx';
+                        else if (categoryName.startsWith('3xx')) dropdownId = 'dropdown3xx';
+                        else if (categoryName.startsWith('4xx')) dropdownId = 'dropdown4xx';
+                        else if (categoryName.startsWith('5xx')) dropdownId = 'dropdown5xx';
+                        
+                        // Get the dropdown element
+                        var dropdown = document.getElementById(dropdownId);
+                        
+                        // Get all status codes in this category
+                        var statuses = category.getElementsByTagName('status');
+                        
+                        // Add each status code as an option in the dropdown
+                        for (var j = 0; j < statuses.length; j++) {
+                            var code = statuses[j].getElementsByTagName('code')[0].textContent;
+                            var name = statuses[j].getElementsByTagName('name')[0].textContent;
+                            
+                            var option = document.createElement('option');
+                            option.value = code;
+                            option.textContent = code + ' - ' + name;
+                            dropdown.appendChild(option);
+                        }
+                    }
+                }
+            };
+            
+            // Open and send request to load XML file
+            xhr.open('GET', 'status_codes.xml', true);
+            xhr.send();
+        }
+
+        // Function to display selected status code details from XML
+        function loadStatusFromXML(code) {
+            // Clear other dropdowns when one is selected
+            if (code) {
+                var dropdowns = ['dropdown1xx', 'dropdown2xx', 'dropdown3xx', 'dropdown4xx', 'dropdown5xx'];
+                dropdowns.forEach(function(id) {
+                    var dropdown = document.getElementById(id);
+                    if (dropdown.value !== code) {
+                        dropdown.value = '';
+                    }
+                });
+            }
+            
+            // If no code selected, show default message
+            if (!code) {
+                document.getElementById('xmlResult').innerHTML = 
+                    '<p><em>Select a status code from the dropdowns above to view details...</em></p>';
+                return;
+            }
+            
+            // Search through XML data to find the selected status code
+            var categories = xmlData.getElementsByTagName('category');
+            
+            for (var i = 0; i < categories.length; i++) {
+                var statuses = categories[i].getElementsByTagName('status');
+                
+                for (var j = 0; j < statuses.length; j++) {
+                    var statusCode = statuses[j].getElementsByTagName('code')[0].textContent;
+                    
+                    // If we found the matching code
+                    if (statusCode === code) {
+                        var name = statuses[j].getElementsByTagName('name')[0].textContent;
+                        var description = statuses[j].getElementsByTagName('description')[0].textContent;
+                        
+                        // Display the status code details
+                        var output = '<h3><span class="code-badge">' + code + '</span>' + name + '</h3>';
+                        output += '<p><strong>Description:</strong> ' + description + '</p>';
+                        output += '<p style="color: #666; font-size: 14px; margin-top: 10px;"><em>Data loaded from status_codes.xml using AJAX</em></p>';
+                        
+                        document.getElementById('xmlResult').innerHTML = output;
+                        return;
+                    }
+                }
+            }
+        }
+
+        // Load XML data when page loads
+        window.onload = function() {
+            loadXMLData();
+        };
+    </script>
+</body>
+</html>

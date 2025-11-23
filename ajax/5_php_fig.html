@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP-FIG Coding Standards - JSON & AJAX Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        h1 {
+            color: #667eea;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .about-section {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .standards-list {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .standard-badge {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .category-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .category-btn {
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .category-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        .category-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .content-area {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            min-height: 400px;
+        }
+        .category-section {
+            margin-bottom: 40px;
+        }
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        .category-icon {
+            font-size: 40px;
+        }
+        .category-info {
+            flex: 1;
+        }
+        .category-title {
+            font-size: 30px;
+            color: #667eea;
+            font-weight: bold;
+        }
+        .psr-badge {
+            display: inline-block;
+            background: #f093fb;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+        .category-desc {
+            color: #666;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        .rule-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .rule-title {
+            font-size: 22px;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .rule-description {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .code-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .code-block {
+            background: #2d2d2d;
+            padding: 15px;
+            border-radius: 8px;
+            position: relative;
+            overflow-x: auto;
+        }
+        .code-label {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .correct-label {
+            background: #4CAF50;
+            color: white;
+        }
+        .incorrect-label {
+            background: #f44336;
+            color: white;
+        }
+        .code-content {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #e6e6e6;
+            white-space: pre;
+            margin-top: 25px;
+        }
+        .reason {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+        .reason-label {
+            font-weight: bold;
+            color: #856404;
+            margin-right: 5px;
+        }
+        .reason-text {
+            color: #856404;
+        }
+        .best-practices {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        .bp-title {
+            font-size: 28px;
+            color: #0d47a1;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .bp-list {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            line-height: 2.2;
+        }
+        .bp-list div {
+            font-size: 16px;
+            color: #333;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .bp-list div:last-child {
+            border-bottom: none;
+        }
+        .loading {
+            text-align: center;
+            color: #667eea;
+            font-size: 18px;
+            padding: 50px;
+        }
+        @media (max-width: 768px) {
+            .code-comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>📘 PHP-FIG Coding Standards</h1>
+            <p class="subtitle">PSR-1 & PSR-12 Guidelines with JSON & AJAX</p>
+            <div id="aboutSection"></div>
+        </header>
+
+        <!-- Category Navigation -->
+        <div class="category-nav" id="categoryNav">
+            <button class="category-btn active" onclick="showAllCategories()">📚 All Standards</button>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area" id="contentArea">
+            <div class="loading">Loading PHP coding standards from JSON file...</div>
+        </div>
+
+        <!-- Best Practices Section -->
+        <div id="bestPracticesSection"></div>
+    </div>
+
+    <script>
+        // Global variable to store JSON data
+        var phpStandards = null;
+
+        // Function to load JSON data using AJAX
+        function loadStandardsData() {
+            // Step 1: Create XMLHttpRequest object
+            var xhr = new XMLHttpRequest();
+
+            // Step 2: Define callback for when data is loaded
+            xhr.onreadystatechange = function() {
+                // Check if request is complete (readyState 4) and successful (status 200)
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    // Step 3: Parse JSON response into JavaScript object
+                    phpStandards = JSON.parse(xhr.responseText);
+                    
+                    // Step 4: Display the data on page
+                    displayAboutSection();
+                    displayCategoryButtons();
+                    displayAllCategories();
+                    displayBestPractices();
+                }
+            };
+
+            // Step 5: Open connection to JSON file
+            xhr.open('GET', 'php_standards.json', true);
+
+            // Step 6: Send the request
+            xhr.send();
+        }
+
+        // Function to display About section
+        function displayAboutSection() {
+            var about = phpStandards.about;
+            var html = '<div class="about-section">';
+            html += '<p><strong>' + about.description + '</strong></p>';
+            html += '<div class="standards-list">';
+            
+            // Loop through standards array
+            for (var i = 0; i < about.standards.length; i++) {
+                html += '<span class="standard-badge">' + about.standards[i] + '</span>';
+            }
+            
+            html += '</div></div>';
+            
+            document.getElementById('aboutSection').innerHTML = html;
+        }
+
+        // Function to create category navigation buttons
+        function displayCategoryButtons() {
+            var categories = phpStandards.categories;
+            var nav = document.getElementById('categoryNav');
+            
+            // Loop through all categories and create buttons
+            for (var i = 0; i < categories.length; i++) {
+                var category = categories[i];
+                var btn = document.createElement('button');
+                btn.className = 'category-btn';
+                btn.innerHTML = category.icon + ' ' + category.name;
+                btn.setAttribute('data-category-id', category.id);
+                
+                // Add click event to filter by category
+                // Use closure to preserve category ID
+                btn.onclick = (function(catId) {
+                    return function() {
+                        showCategory(catId);
+                    };
+                })(category.id);
+                
+                nav.appendChild(btn);
+            }
+        }
+
+        // Function to display all categories
+        function displayAllCategories() {
+            var categories = phpStandards.categories;
+            var html = '';
+            
+            // Loop through each category
+            for (var i = 0; i < categories.length; i++) {
+                html += buildCategoryHTML(categories[i]);
+            }
+            
+            document.getElementById('contentArea').innerHTML = html;
+            setActiveButton('all');
+        }
+
+        // Function to build HTML for a single category
+        function buildCategoryHTML(category) {
+            var html = '<div class="category-section">';
+            
+            // Category header
+            html += '<div class="category-header">';
+            html += '<span class="category-icon">' + category.icon + '</span>';
+            html += '<div class="category-info">';
+            html += '<div>';
+            html += '<span class="category-title">' + category.name + '</span>';
+            html += '<span class="psr-badge">' + category.psr + '</span>';
+            html += '</div>';
+            html += '<div class="category-desc">' + category.description + '</div>';
+            html += '</div>';
+            html += '</div>';
+            
+            // Loop through rules in this category
+            for (var j = 0; j < category.rules.length; j++) {
+                var rule = category.rules[j];
+                
+                html += '<div class="rule-card">';
+                html += '<div class="rule-title">' + rule.title + '</div>';
+                html += '<div class="rule-description">' + rule.description + '</div>';
+                
+                // Code comparison section
+                html += '<div class="code-comparison">';
+                
+                // Correct example
+                html += '<div class="code-block">';
+                html += '<span class="code-label correct-label">✓ CORRECT</span>';
+                html += '<pre class="code-content">' + escapeHtml(rule.correct) + '</pre>';
+                html += '</div>';
+                
+                // Incorrect example
+                html += '<div class="code-block">';
+                html += '<span class="code-label incorrect-label">✗ INCORRECT</span>';
+                html += '<pre class="code-content">' + escapeHtml(rule.incorrect) + '</pre>';
+                html += '</div>';
+                
+                html += '</div>';
+                
+                // Reason section
+                html += '<div class="reason">';
+                html += '<span class="reason-label">💡 Why:</span>';
+                html += '<span class="reason-text">' + rule.reason + '</span>';
+                html += '</div>';
+                
+                html += '</div>';
+            }
+            
+            html += '</div>';
+            return html;
+        }
+
+        // Function to show specific category
+        function showCategory(categoryId) {
+            var categories = phpStandards.categories;
+            
+            // Find the category by ID
+            for (var i = 0; i < categories.length; i++) {
+                if (categories[i].id === categoryId) {
+                    var html = buildCategoryHTML(categories[i]);
+                    document.getElementById('contentArea').innerHTML = html;
+                    setActiveButton(categoryId);
+                    
+                    // Scroll to top of content
+                    document.getElementById('contentArea').scrollIntoView({ behavior: 'smooth' });
+                    return;
+                }
+            }
+        }
+
+        // Function to show all categories
+        function showAllCategories() {
+            displayAllCategories();
+        }
+
+        // Function to set active button style
+        function setActiveButton(categoryId) {
+            var buttons = document.querySelectorAll('.category-btn');
+            
+            // Remove active class from all buttons
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+            
+            // Add active class to selected button
+            if (categoryId === 'all') {
+                buttons[0].classList.add('active');
+            } else {
+                for (var i = 0; i < buttons.length; i++) {
+                    if (buttons[i].getAttribute('data-category-id') == categoryId) {
+                        buttons[i].classList.add('active');
+                        break;
+                    }
+                }
+            }
+        }
+
+        // Function to display best practices section
+        function displayBestPractices() {
+            var bp = phpStandards.best_practices;
+            var html = '<div class="best-practices">';
+            html += '<div class="bp-title">' + bp.title + '</div>';
+            html += '<div class="bp-list">';
+            
+            // Loop through practices array
+            for (var i = 0; i < bp.practices.length; i++) {
+                html += '<div>' + bp.practices[i] + '</div>';
+            }
+            
+            html += '</div></div>';
+            
+            document.getElementById('bestPracticesSection').innerHTML = html;
+        }
+
+        // Helper function to escape HTML in code examples
+        function escapeHtml(text) {
+            var div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Load data when page loads
+        window.onload = function() {
+            loadStandardsData();
+        };
+    </script>
+</body>
+</html>

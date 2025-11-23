@@ -1,0 +1,533 @@
+{
+  "about": {
+    "title": "Git Version Control System",
+    "description": "Git is a distributed version control system that tracks changes in source code during software development. It allows multiple developers to work together on the same project.",
+    "features": [
+      "Distributed architecture - Every developer has full project history",
+      "Branching and merging - Create isolated environments for features",
+      "Speed and performance - Fast operations for large projects",
+      "Data integrity - SHA-1 hashing ensures data consistency",
+      "Staging area - Review changes before committing"
+    ]
+  },
+  "categories": [
+    {
+      "id": 1,
+      "name": "Setup & Configuration",
+      "icon": "⚙️",
+      "description": "Initial Git setup and configuration commands",
+      "commands": [
+        {
+          "command": "git config --global user.name \"Your Name\"",
+          "description": "Set your username for all repositories",
+          "example": "git config --global user.name \"John Doe\"",
+          "usage": "Required for commit attribution"
+        },
+        {
+          "command": "git config --global user.email \"email@example.com\"",
+          "description": "Set your email address for all repositories",
+          "example": "git config --global user.email \"john@example.com\"",
+          "usage": "Required for commit attribution"
+        },
+        {
+          "command": "git config --list",
+          "description": "Display all Git configuration settings",
+          "example": "git config --list",
+          "usage": "Check current configuration"
+        },
+        {
+          "command": "git init",
+          "description": "Initialize a new Git repository in the current directory",
+          "example": "git init",
+          "usage": "Start version control in a new project"
+        },
+        {
+          "command": "git clone <url>",
+          "description": "Clone an existing repository from a remote URL",
+          "example": "git clone https://github.com/user/repo.git",
+          "usage": "Download a copy of a remote repository"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Basic Commands",
+      "icon": "📝",
+      "description": "Essential day-to-day Git commands",
+      "commands": [
+        {
+          "command": "git status",
+          "description": "Show the working directory status and staging area",
+          "example": "git status",
+          "usage": "Check which files are modified, staged, or untracked"
+        },
+        {
+          "command": "git add <file>",
+          "description": "Add file(s) to the staging area",
+          "example": "git add index.html\ngit add .\ngit add *.js",
+          "usage": "Stage changes for commit. Use '.' for all files"
+        },
+        {
+          "command": "git commit -m \"message\"",
+          "description": "Commit staged changes with a descriptive message",
+          "example": "git commit -m \"Add login feature\"",
+          "usage": "Save changes to local repository"
+        },
+        {
+          "command": "git commit -am \"message\"",
+          "description": "Stage all modified files and commit in one command",
+          "example": "git commit -am \"Fix bug in payment module\"",
+          "usage": "Quick commit for tracked files only"
+        },
+        {
+          "command": "git log",
+          "description": "Show commit history",
+          "example": "git log\ngit log --oneline\ngit log --graph",
+          "usage": "View project history and commits"
+        },
+        {
+          "command": "git diff",
+          "description": "Show changes between commits, working directory, and staging area",
+          "example": "git diff\ngit diff --staged\ngit diff HEAD~1",
+          "usage": "Review changes before committing"
+        },
+        {
+          "command": "git rm <file>",
+          "description": "Remove file from working directory and staging area",
+          "example": "git rm old-file.txt",
+          "usage": "Delete files and stage the removal"
+        },
+        {
+          "command": "git mv <old> <new>",
+          "description": "Rename or move a file",
+          "example": "git mv old-name.js new-name.js",
+          "usage": "Rename files while preserving history"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Branching & Merging",
+      "icon": "🌿",
+      "description": "Work with branches and merge changes",
+      "commands": [
+        {
+          "command": "git branch",
+          "description": "List all local branches",
+          "example": "git branch\ngit branch -a (include remote)",
+          "usage": "View existing branches"
+        },
+        {
+          "command": "git branch <name>",
+          "description": "Create a new branch",
+          "example": "git branch feature-login",
+          "usage": "Create isolated environment for new features"
+        },
+        {
+          "command": "git checkout <branch>",
+          "description": "Switch to a different branch",
+          "example": "git checkout main\ngit checkout feature-login",
+          "usage": "Move to another branch to work on it"
+        },
+        {
+          "command": "git checkout -b <name>",
+          "description": "Create and switch to a new branch",
+          "example": "git checkout -b feature-payment",
+          "usage": "Quick way to create and switch branches"
+        },
+        {
+          "command": "git merge <branch>",
+          "description": "Merge specified branch into current branch",
+          "example": "git merge feature-login",
+          "usage": "Integrate changes from another branch"
+        },
+        {
+          "command": "git branch -d <name>",
+          "description": "Delete a branch (safe delete)",
+          "example": "git branch -d feature-login",
+          "usage": "Remove merged branches"
+        },
+        {
+          "command": "git branch -D <name>",
+          "description": "Force delete a branch",
+          "example": "git branch -D bugfix-temp",
+          "usage": "Delete unmerged branches (use with caution)"
+        },
+        {
+          "command": "git rebase <branch>",
+          "description": "Reapply commits on top of another branch",
+          "example": "git rebase main",
+          "usage": "Keep a linear history by replaying commits"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Remote Repositories",
+      "icon": "🌐",
+      "description": "Collaborate with remote repositories (GitHub, GitLab, etc.)",
+      "commands": [
+        {
+          "command": "git remote add <name> <url>",
+          "description": "Add a remote repository",
+          "example": "git remote add origin https://github.com/user/repo.git",
+          "usage": "Link local repository to remote server"
+        },
+        {
+          "command": "git remote -v",
+          "description": "List all remote repositories",
+          "example": "git remote -v",
+          "usage": "View configured remote connections"
+        },
+        {
+          "command": "git push <remote> <branch>",
+          "description": "Upload local commits to remote repository",
+          "example": "git push origin main\ngit push -u origin feature",
+          "usage": "Share your commits with team"
+        },
+        {
+          "command": "git pull <remote> <branch>",
+          "description": "Fetch and merge changes from remote",
+          "example": "git pull origin main",
+          "usage": "Update local repository with remote changes"
+        },
+        {
+          "command": "git fetch <remote>",
+          "description": "Download remote changes without merging",
+          "example": "git fetch origin",
+          "usage": "See what others have done without affecting your work"
+        },
+        {
+          "command": "git push --set-upstream <remote> <branch>",
+          "description": "Push and set upstream branch for tracking",
+          "example": "git push --set-upstream origin feature-login",
+          "usage": "First push of a new branch to remote"
+        },
+        {
+          "command": "git remote remove <name>",
+          "description": "Remove a remote repository",
+          "example": "git remote remove origin",
+          "usage": "Unlink remote connection"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Undoing Changes",
+      "icon": "⏮️",
+      "description": "Revert, reset, and undo operations",
+      "commands": [
+        {
+          "command": "git restore <file>",
+          "description": "Discard changes in working directory",
+          "example": "git restore index.html",
+          "usage": "Undo modifications to a file"
+        },
+        {
+          "command": "git restore --staged <file>",
+          "description": "Unstage a file (keep changes in working directory)",
+          "example": "git restore --staged style.css",
+          "usage": "Remove file from staging area"
+        },
+        {
+          "command": "git reset <file>",
+          "description": "Unstage a file",
+          "example": "git reset index.html",
+          "usage": "Remove from staging, keep changes"
+        },
+        {
+          "command": "git reset --soft HEAD~1",
+          "description": "Undo last commit, keep changes staged",
+          "example": "git reset --soft HEAD~1",
+          "usage": "Undo commit but keep all changes"
+        },
+        {
+          "command": "git reset --hard HEAD~1",
+          "description": "Undo last commit and discard all changes",
+          "example": "git reset --hard HEAD~1",
+          "usage": "Completely remove last commit (use with caution)"
+        },
+        {
+          "command": "git revert <commit>",
+          "description": "Create new commit that undoes specified commit",
+          "example": "git revert a1b2c3d",
+          "usage": "Safe way to undo commits in shared branches"
+        },
+        {
+          "command": "git clean -fd",
+          "description": "Remove untracked files and directories",
+          "example": "git clean -fd",
+          "usage": "Clean up working directory"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Advanced Commands",
+      "icon": "🚀",
+      "description": "Advanced Git operations and workflows",
+      "commands": [
+        {
+          "command": "git stash",
+          "description": "Temporarily save uncommitted changes",
+          "example": "git stash\ngit stash save \"WIP: feature\"",
+          "usage": "Save work in progress without committing"
+        },
+        {
+          "command": "git stash pop",
+          "description": "Apply and remove most recent stash",
+          "example": "git stash pop",
+          "usage": "Restore stashed changes"
+        },
+        {
+          "command": "git stash list",
+          "description": "List all stashed changes",
+          "example": "git stash list",
+          "usage": "View saved stashes"
+        },
+        {
+          "command": "git cherry-pick <commit>",
+          "description": "Apply specific commit to current branch",
+          "example": "git cherry-pick a1b2c3d",
+          "usage": "Copy commits between branches"
+        },
+        {
+          "command": "git tag <name>",
+          "description": "Create a tag for a specific commit",
+          "example": "git tag v1.0.0\ngit tag -a v1.0.0 -m \"Release 1.0\"",
+          "usage": "Mark release points"
+        },
+        {
+          "command": "git blame <file>",
+          "description": "Show who modified each line of a file",
+          "example": "git blame index.html",
+          "usage": "Track changes and authors"
+        },
+        {
+          "command": "git show <commit>",
+          "description": "Display details about a specific commit",
+          "example": "git show a1b2c3d",
+          "usage": "Inspect commit contents"
+        },
+        {
+          "command": "git reflog",
+          "description": "Show reference log (history of HEAD movements)",
+          "example": "git reflog",
+          "usage": "Recover lost commits"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "GitHub Integration",
+      "icon": "🐙",
+      "description": "Connect and work with GitHub repositories",
+      "commands": [
+        {
+          "command": "ssh-keygen -t ed25519 -C \"your_email@example.com\"",
+          "description": "Generate SSH key for GitHub authentication",
+          "example": "ssh-keygen -t ed25519 -C \"john@example.com\"",
+          "usage": "First step to connect with GitHub via SSH"
+        },
+        {
+          "command": "cat ~/.ssh/id_ed25519.pub",
+          "description": "Display your public SSH key to copy to GitHub",
+          "example": "cat ~/.ssh/id_ed25519.pub\n# On Windows: type %USERPROFILE%\\.ssh\\id_ed25519.pub",
+          "usage": "Copy this key to GitHub Settings > SSH Keys"
+        },
+        {
+          "command": "ssh -T git@github.com",
+          "description": "Test SSH connection to GitHub",
+          "example": "ssh -T git@github.com",
+          "usage": "Verify GitHub authentication is working"
+        },
+        {
+          "command": "git remote add origin git@github.com:username/repo.git",
+          "description": "Connect local repo to GitHub using SSH",
+          "example": "git remote add origin git@github.com:johndoe/myproject.git",
+          "usage": "Link your local repository to GitHub"
+        },
+        {
+          "command": "git remote add origin https://github.com/username/repo.git",
+          "description": "Connect local repo to GitHub using HTTPS",
+          "example": "git remote add origin https://github.com/johndoe/myproject.git",
+          "usage": "Alternative to SSH, requires username/password or token"
+        },
+        {
+          "command": "git push -u origin main",
+          "description": "Push to GitHub and set upstream branch",
+          "example": "git push -u origin main\ngit push -u origin master",
+          "usage": "First push to GitHub, sets default remote branch"
+        },
+        {
+          "command": "git clone git@github.com:username/repo.git",
+          "description": "Clone a GitHub repository using SSH",
+          "example": "git clone git@github.com:johndoe/awesome-project.git",
+          "usage": "Download a copy of a GitHub repository"
+        },
+        {
+          "command": "git clone https://github.com/username/repo.git",
+          "description": "Clone a GitHub repository using HTTPS",
+          "example": "git clone https://github.com/johndoe/awesome-project.git",
+          "usage": "Alternative cloning method, works without SSH setup"
+        },
+        {
+          "command": "gh auth login",
+          "description": "Authenticate with GitHub CLI",
+          "example": "gh auth login",
+          "usage": "Login to GitHub using the official CLI tool"
+        },
+        {
+          "command": "gh repo create <name>",
+          "description": "Create a new GitHub repository from command line",
+          "example": "gh repo create my-new-project --public",
+          "usage": "Quickly create repos without browser"
+        },
+        {
+          "command": "gh pr create",
+          "description": "Create a pull request from current branch",
+          "example": "gh pr create --title \"Add feature\" --body \"Description\"",
+          "usage": "Open PR directly from terminal"
+        },
+        {
+          "command": "gh pr list",
+          "description": "List pull requests in the repository",
+          "example": "gh pr list",
+          "usage": "View all open pull requests"
+        },
+        {
+          "command": "gh issue create",
+          "description": "Create a new issue on GitHub",
+          "example": "gh issue create --title \"Bug found\" --body \"Details here\"",
+          "usage": "Report issues from command line"
+        },
+        {
+          "command": "git remote set-url origin <new-url>",
+          "description": "Change the remote repository URL",
+          "example": "git remote set-url origin git@github.com:newuser/repo.git",
+          "usage": "Switch between HTTPS and SSH or update repo location"
+        }
+      ]
+    }
+  ],
+  "workflow": {
+    "title": "Common Git Workflow",
+    "steps": [
+      "1. Clone or initialize repository: git clone <url> or git init",
+      "2. Create feature branch: git checkout -b feature-name",
+      "3. Make changes to files",
+      "4. Stage changes: git add .",
+      "5. Commit changes: git commit -m \"Descriptive message\"",
+      "6. Push to remote: git push origin feature-name",
+      "7. Create pull request on GitHub/GitLab",
+      "8. Merge to main branch after review",
+      "9. Pull latest changes: git pull origin main",
+      "10. Delete feature branch: git branch -d feature-name"
+    ]
+  },
+  "github_setup": {
+    "title": "🐙 Complete GitHub Setup Guide",
+    "description": "Step-by-step guide to connect your local Git with GitHub",
+    "steps": [
+      {
+        "step": 1,
+        "title": "Create GitHub Account",
+        "description": "Go to github.com and sign up for a free account",
+        "commands": []
+      },
+      {
+        "step": 2,
+        "title": "Install Git",
+        "description": "Download and install Git from git-scm.com",
+        "commands": ["git --version  # Verify installation"]
+      },
+      {
+        "step": 3,
+        "title": "Configure Git Identity",
+        "description": "Set your name and email (must match GitHub account)",
+        "commands": [
+          "git config --global user.name \"Your Name\"",
+          "git config --global user.email \"your.email@example.com\"",
+          "git config --list  # Verify configuration"
+        ]
+      },
+      {
+        "step": 4,
+        "title": "Generate SSH Key (Recommended)",
+        "description": "Create SSH key pair for secure authentication",
+        "commands": [
+          "ssh-keygen -t ed25519 -C \"your.email@example.com\"",
+          "# Press Enter to accept default location",
+          "# Enter a passphrase (optional but recommended)"
+        ]
+      },
+      {
+        "step": 5,
+        "title": "Add SSH Key to GitHub",
+        "description": "Copy public key and add to GitHub account",
+        "commands": [
+          "cat ~/.ssh/id_ed25519.pub  # Linux/Mac",
+          "type %USERPROFILE%\\.ssh\\id_ed25519.pub  # Windows",
+          "# Copy the output",
+          "# Go to GitHub → Settings → SSH and GPG keys → New SSH key",
+          "# Paste the key and save"
+        ]
+      },
+      {
+        "step": 6,
+        "title": "Test SSH Connection",
+        "description": "Verify authentication with GitHub",
+        "commands": [
+          "ssh -T git@github.com",
+          "# Should see: Hi username! You've successfully authenticated"
+        ]
+      },
+      {
+        "step": 7,
+        "title": "Create Repository on GitHub",
+        "description": "Create a new repository via GitHub website or CLI",
+        "commands": [
+          "# Option 1: Use GitHub website (+ button → New repository)",
+          "# Option 2: Use GitHub CLI",
+          "gh auth login",
+          "gh repo create my-project --public"
+        ]
+      },
+      {
+        "step": 8,
+        "title": "Connect Local Repo to GitHub",
+        "description": "Link your local project to GitHub repository",
+        "commands": [
+          "cd /path/to/your/project",
+          "git init",
+          "git add .",
+          "git commit -m \"Initial commit\"",
+          "git branch -M main",
+          "git remote add origin git@github.com:username/repo.git",
+          "git push -u origin main"
+        ]
+      },
+      {
+        "step": 9,
+        "title": "Alternative: Clone Existing Repo",
+        "description": "Download an existing GitHub repository",
+        "commands": [
+          "git clone git@github.com:username/repository.git",
+          "cd repository"
+        ]
+      },
+      {
+        "step": 10,
+        "title": "Daily Workflow",
+        "description": "Regular push/pull workflow",
+        "commands": [
+          "git pull origin main  # Get latest changes",
+          "# Make your changes",
+          "git add .",
+          "git commit -m \"Description of changes\"",
+          "git push origin main  # Upload to GitHub"
+        ]
+      }
+    ]
+  }
+}

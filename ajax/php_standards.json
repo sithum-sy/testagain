@@ -1,0 +1,370 @@
+{
+  "about": {
+    "title": "PHP-FIG Coding Standards",
+    "description": "PHP-FIG (PHP Framework Interoperability Group) establishes coding standards (PSR) to ensure consistency and interoperability across PHP projects. Following these standards makes code more readable, maintainable, and compatible with modern PHP frameworks.",
+    "standards": [
+      "PSR-1: Basic Coding Standard",
+      "PSR-12: Extended Coding Style Guide",
+      "PSR-4: Autoloader Standard"
+    ]
+  },
+  "categories": [
+    {
+      "id": 1,
+      "name": "PHP Tags",
+      "icon": "🏷️",
+      "psr": "PSR-1",
+      "description": "Proper usage of PHP opening and closing tags",
+      "rules": [
+        {
+          "title": "Use Full PHP Tags",
+          "description": "Always use <?php ?> for PHP code. Never use short tags <? ?>",
+          "correct": "<?php\necho 'Hello World';\n?>",
+          "incorrect": "<?\necho 'Hello World';\n?>",
+          "reason": "Full tags ensure compatibility across all PHP configurations"
+        },
+        {
+          "title": "PHP-Only Files",
+          "description": "For files containing only PHP code, omit the closing ?> tag",
+          "correct": "<?php\n\nnamespace App\\Models;\n\nclass User\n{\n    // Class code\n}",
+          "incorrect": "<?php\n\nnamespace App\\Models;\n\nclass User\n{\n    // Class code\n}\n?>",
+          "reason": "Prevents accidental whitespace output after closing tag"
+        },
+        {
+          "title": "Echo Shorthand",
+          "description": "For templates, use <?= for short echo statements",
+          "correct": "<h1><?= htmlspecialchars($title) ?></h1>",
+          "incorrect": "<h1><?php echo htmlspecialchars($title); ?></h1>",
+          "reason": "<?= is acceptable in template files for cleaner code"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Character Encoding",
+      "icon": "📝",
+      "psr": "PSR-1",
+      "description": "File encoding and BOM standards",
+      "rules": [
+        {
+          "title": "UTF-8 Without BOM",
+          "description": "PHP files MUST use only UTF-8 without BOM (Byte Order Mark)",
+          "correct": "// File saved as UTF-8 without BOM\n<?php\n\necho 'Hello, 世界';\n",
+          "incorrect": "// File saved with BOM (invisible characters)\n<?php\n\necho 'Hello, 世界';\n",
+          "reason": "BOM can cause output issues and header problems"
+        },
+        {
+          "title": "Multi-byte Strings",
+          "description": "Use mb_* functions for multi-byte character handling",
+          "correct": "<?php\n\n$text = 'Hello 世界';\n$length = mb_strlen($text);\necho $length; // 8",
+          "incorrect": "<?php\n\n$text = 'Hello 世界';\n$length = strlen($text);\necho $length; // 11 (wrong!)",
+          "reason": "Ensures correct string handling for international characters"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Side Effects",
+      "icon": "⚠️",
+      "psr": "PSR-1",
+      "description": "Separation of declarations and logic execution",
+      "rules": [
+        {
+          "title": "Declaration Files",
+          "description": "A file SHOULD declare symbols (classes, functions, constants) OR execute logic, but not both",
+          "correct": "<?php\n// File: User.php\n// Only declares a class\n\nnamespace App\\Models;\n\nclass User\n{\n    public function getName()\n    {\n        return $this->name;\n    }\n}",
+          "incorrect": "<?php\n// File: User.php\n// Mixes declaration and execution\n\nnamespace App\\Models;\n\nclass User { }\n\n// Side effect: executing logic\n$user = new User();\necho $user->getName();",
+          "reason": "Separation prevents unexpected behavior when including files"
+        },
+        {
+          "title": "Execution Files",
+          "description": "Files that execute logic should not declare symbols",
+          "correct": "<?php\n// File: bootstrap.php\n// Only executes logic\n\nrequire 'vendor/autoload.php';\n\n$app = new App();\n$app->run();",
+          "incorrect": "<?php\n// File: bootstrap.php\n// Mixing declaration and execution\n\nclass App { }\n\n$app = new App();\n$app->run();",
+          "reason": "Keeps code organized and prevents autoloading conflicts"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Namespaces & Class Names",
+      "icon": "📦",
+      "psr": "PSR-1, PSR-4",
+      "description": "Naming conventions for namespaces and classes",
+      "rules": [
+        {
+          "title": "PascalCase for Classes",
+          "description": "Class names MUST be declared in PascalCase (StudlyCaps)",
+          "correct": "<?php\n\nclass UserController { }\nclass DatabaseConnection { }\nclass HttpRequest { }",
+          "incorrect": "<?php\n\nclass user_controller { }\nclass database_connection { }\nclass httpRequest { }",
+          "reason": "Standard convention across all modern PHP frameworks"
+        },
+        {
+          "title": "Namespace Structure",
+          "description": "Namespaces must follow directory structure and use PascalCase",
+          "correct": "<?php\n// File: src/Controllers/UserController.php\n\nnamespace App\\Controllers;\n\nclass UserController\n{\n    // Controller code\n}",
+          "incorrect": "<?php\n// File: src/Controllers/UserController.php\n\nnamespace app\\controllers;\n\nclass userController\n{\n    // Controller code\n}",
+          "reason": "Enables PSR-4 autoloading to work correctly"
+        },
+        {
+          "title": "One Class Per File",
+          "description": "Each class should be in its own file with matching name",
+          "correct": "<?php\n// File: User.php\n\nnamespace App\\Models;\n\nclass User\n{\n    // User model\n}",
+          "incorrect": "<?php\n// File: Models.php\n\nnamespace App\\Models;\n\nclass User { }\nclass Post { }\nclass Comment { }",
+          "reason": "Follows PSR-4 autoloading standard and improves organization"
+        },
+        {
+          "title": "Namespace Declaration",
+          "description": "Namespace must be the first statement after opening PHP tag",
+          "correct": "<?php\n\nnamespace App\\Services;\n\nuse App\\Models\\User;\n\nclass UserService\n{\n    // Service code\n}",
+          "incorrect": "<?php\n\nuse App\\Models\\User;\n\nnamespace App\\Services;\n\nclass UserService\n{\n    // Service code\n}",
+          "reason": "Namespace must be declared before any use statements"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Class Constants, Properties & Methods",
+      "icon": "🔧",
+      "psr": "PSR-1, PSR-12",
+      "description": "Naming and declaration standards for class members",
+      "rules": [
+        {
+          "title": "Constant Naming",
+          "description": "Class constants MUST be in UPPER_CASE with underscore separators",
+          "correct": "<?php\n\nclass User\n{\n    public const STATUS_ACTIVE = 1;\n    public const STATUS_INACTIVE = 0;\n    private const MAX_LOGIN_ATTEMPTS = 3;\n}",
+          "incorrect": "<?php\n\nclass User\n{\n    public const statusActive = 1;\n    public const Status_Inactive = 0;\n    private const maxLoginAttempts = 3;\n}",
+          "reason": "Distinguishes constants from variables and properties"
+        },
+        {
+          "title": "Property Naming",
+          "description": "Properties should use camelCase and declare visibility",
+          "correct": "<?php\n\nclass User\n{\n    private $firstName;\n    protected $emailAddress;\n    public $isActive;\n}",
+          "incorrect": "<?php\n\nclass User\n{\n    var $first_name;        // 'var' is deprecated\n    $email_address;         // Missing visibility\n    public $IsActive;       // Should be camelCase\n}",
+          "reason": "camelCase is standard, visibility must always be declared"
+        },
+        {
+          "title": "Method Naming",
+          "description": "Method names MUST be in camelCase with visibility modifier",
+          "correct": "<?php\n\nclass User\n{\n    public function getUserName()\n    {\n        return $this->userName;\n    }\n    \n    private function validateEmail($email)\n    {\n        return filter_var($email, FILTER_VALIDATE_EMAIL);\n    }\n}",
+          "incorrect": "<?php\n\nclass User\n{\n    function get_user_name()  // Missing visibility\n    {\n        return $this->userName;\n    }\n    \n    public function ValidateEmail($email)  // PascalCase\n    {\n        return filter_var($email, FILTER_VALIDATE_EMAIL);\n    }\n}",
+          "reason": "Consistent with modern PHP and framework conventions"
+        },
+        {
+          "title": "Property Type Declarations",
+          "description": "Declare property types for PHP 7.4+ (recommended)",
+          "correct": "<?php\n\nclass User\n{\n    private string $name;\n    private int $age;\n    private ?string $email = null;\n    private array $roles = [];\n}",
+          "incorrect": "<?php\n\nclass User\n{\n    private $name;          // No type hint\n    private $age;\n    private $email = null;\n    private $roles = [];\n}",
+          "reason": "Type declarations improve code safety and IDE support"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "General Coding Standards",
+      "icon": "📋",
+      "psr": "PSR-12",
+      "description": "File structure, indentation, and formatting rules",
+      "rules": [
+        {
+          "title": "Indentation",
+          "description": "Use 4 spaces for indentation, NOT tabs",
+          "correct": "<?php\n\nclass User\n{\n    public function getName()\n    {\n        if ($this->name) {\n            return $this->name;\n        }\n        return 'Guest';\n    }\n}",
+          "incorrect": "<?php\n\nclass User\n{\n\tpublic function getName()\n\t{\n\t\tif ($this->name) {\n\t\t\treturn $this->name;\n\t\t}\n\t\treturn 'Guest';\n\t}\n}",
+          "reason": "4 spaces ensure consistent appearance across all editors"
+        },
+        {
+          "title": "Line Length",
+          "description": "Lines should be 120 characters or less (80 is recommended)",
+          "correct": "<?php\n\n$result = $this->userRepository\n    ->findByEmail($email)\n    ->withRoles()\n    ->first();",
+          "incorrect": "<?php\n\n$result = $this->userRepository->findByEmail($email)->withRoles()->whereActive(true)->orderBy('created_at')->first();",
+          "reason": "Improves readability and prevents horizontal scrolling"
+        },
+        {
+          "title": "Blank Lines",
+          "description": "Use blank lines to separate logical sections of code",
+          "correct": "<?php\n\nnamespace App\\Models;\n\nuse Illuminate\\Database\\Eloquent\\Model;\n\nclass User extends Model\n{\n    protected $fillable = ['name', 'email'];\n\n    public function posts()\n    {\n        return $this->hasMany(Post::class);\n    }\n}",
+          "incorrect": "<?php\nnamespace App\\Models;\nuse Illuminate\\Database\\Eloquent\\Model;\nclass User extends Model\n{\n    protected $fillable = ['name', 'email'];\n    public function posts()\n    {\n        return $this->hasMany(Post::class);\n    }\n}",
+          "reason": "Blank lines improve readability and code organization"
+        },
+        {
+          "title": "File Structure Order",
+          "description": "Follow this order: namespace, use statements, class declaration",
+          "correct": "<?php\n\nnamespace App\\Controllers;\n\nuse App\\Models\\User;\nuse App\\Services\\UserService;\n\nclass UserController\n{\n    // Class code\n}",
+          "incorrect": "<?php\n\nuse App\\Models\\User;\n\nnamespace App\\Controllers;\n\nuse App\\Services\\UserService;\n\nclass UserController\n{\n    // Class code\n}",
+          "reason": "Consistent structure makes code easier to scan"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Control Structures",
+      "icon": "🔀",
+      "psr": "PSR-12",
+      "description": "Formatting for if, for, while, switch, and try-catch",
+      "rules": [
+        {
+          "title": "If Statement Format",
+          "description": "Opening brace on same line, else/elseif on same line as closing brace",
+          "correct": "<?php\n\nif ($condition) {\n    // Code here\n} elseif ($otherCondition) {\n    // Code here\n} else {\n    // Code here\n}",
+          "incorrect": "<?php\n\nif ($condition)\n{\n    // Code here\n}\nelse if ($otherCondition)  // Should be 'elseif'\n{\n    // Code here\n}\nelse\n{\n    // Code here\n}",
+          "reason": "Consistent with PSR-12 and most PHP frameworks"
+        },
+        {
+          "title": "For Loop Format",
+          "description": "Space after keyword, spaces around semicolons",
+          "correct": "<?php\n\nfor ($i = 0; $i < 10; $i++) {\n    echo $i;\n}\n\nforeach ($items as $key => $value) {\n    processItem($value);\n}",
+          "incorrect": "<?php\n\nfor($i=0;$i<10;$i++){\n    echo $i;\n}\n\nforeach($items as $key=>$value){\n    processItem($value);\n}",
+          "reason": "Spacing improves readability of complex loop conditions"
+        },
+        {
+          "title": "While Loop Format",
+          "description": "Opening brace on same line, space after keyword",
+          "correct": "<?php\n\nwhile ($condition) {\n    // Code here\n}\n\ndo {\n    // Code here\n} while ($condition);",
+          "incorrect": "<?php\n\nwhile($condition)\n{\n    // Code here\n}\n\ndo\n{\n    // Code here\n}\nwhile($condition);",
+          "reason": "Follows PSR-12 brace placement rules"
+        },
+        {
+          "title": "Switch Statement Format",
+          "description": "Case indented once, break indented same as case body",
+          "correct": "<?php\n\nswitch ($value) {\n    case 1:\n        echo 'One';\n        break;\n    case 2:\n        echo 'Two';\n        break;\n    default:\n        echo 'Other';\n        break;\n}",
+          "incorrect": "<?php\n\nswitch ($value) {\ncase 1:\necho 'One';\nbreak;\ncase 2:\necho 'Two';\nbreak;\ndefault:\necho 'Other';\nbreak;\n}",
+          "reason": "Proper indentation shows code hierarchy clearly"
+        },
+        {
+          "title": "Try-Catch Format",
+          "description": "Catch on same line as closing brace, finally follows same pattern",
+          "correct": "<?php\n\ntry {\n    $result = riskyOperation();\n} catch (Exception $e) {\n    logger()->error($e->getMessage());\n} finally {\n    cleanup();\n}",
+          "incorrect": "<?php\n\ntry\n{\n    $result = riskyOperation();\n}\ncatch (Exception $e)\n{\n    logger()->error($e->getMessage());\n}\nfinally\n{\n    cleanup();\n}",
+          "reason": "Consistent with other control structure formatting"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Functions & Methods",
+      "icon": "⚙️",
+      "psr": "PSR-12",
+      "description": "Function declaration, parameters, and return types",
+      "rules": [
+        {
+          "title": "Method Declaration",
+          "description": "Visibility, return type, and brace placement",
+          "correct": "<?php\n\nclass User\n{\n    public function getName(): string\n    {\n        return $this->name;\n    }\n    \n    private function calculateAge(DateTime $birthDate): int\n    {\n        return $birthDate->diff(new DateTime())->y;\n    }\n}",
+          "incorrect": "<?php\n\nclass User\n{\n    function getName() : string {  // Missing visibility\n        return $this->name;\n    }\n    \n    private function calculateAge(DateTime $birthDate) : int {  // Brace on same line\n        return $birthDate->diff(new DateTime())->y; }\n}",
+          "reason": "Visibility is required, return types improve type safety"
+        },
+        {
+          "title": "Parameter Lists",
+          "description": "Space after comma, no space before comma",
+          "correct": "<?php\n\npublic function createUser(\n    string $name,\n    string $email,\n    int $age\n): User {\n    // Code here\n}",
+          "incorrect": "<?php\n\npublic function createUser(string $name,string $email,int $age):User\n{\n    // Code here\n}",
+          "reason": "Proper spacing makes parameters easier to read"
+        },
+        {
+          "title": "Nullable Types",
+          "description": "Use ? prefix for nullable parameters and return types",
+          "correct": "<?php\n\npublic function findUser(int $id): ?User\n{\n    return User::find($id);\n}\n\npublic function setEmail(?string $email): void\n{\n    $this->email = $email;\n}",
+          "incorrect": "<?php\n\npublic function findUser(int $id): User  // Can return null!\n{\n    return User::find($id);\n}\n\npublic function setEmail(string $email = null): void\n{\n    $this->email = $email;\n}",
+          "reason": "Explicitly declare when null is a valid value"
+        },
+        {
+          "title": "Void Return Type",
+          "description": "Use void for methods that don't return a value",
+          "correct": "<?php\n\npublic function updateUser(User $user): void\n{\n    $user->save();\n}\n\npublic function logMessage(string $message): void\n{\n    error_log($message);\n}",
+          "incorrect": "<?php\n\npublic function updateUser(User $user)  // Missing void\n{\n    $user->save();\n}\n\npublic function logMessage(string $message)\n{\n    error_log($message);\n}",
+          "reason": "Explicitly declare methods that don't return values"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Operators & Expressions",
+      "icon": "➕",
+      "psr": "PSR-12",
+      "description": "Spacing and formatting for operators",
+      "rules": [
+        {
+          "title": "Binary Operators",
+          "description": "Space before and after binary operators",
+          "correct": "<?php\n\n$sum = $a + $b;\n$result = $x * $y - $z;\n$isValid = $age >= 18 && $hasPermission;\n$concat = $firstName . ' ' . $lastName;",
+          "incorrect": "<?php\n\n$sum=$a+$b;\n$result=$x*$y-$z;\n$isValid=$age>=18&&$hasPermission;\n$concat=$firstName.' '.$lastName;",
+          "reason": "Spaces make expressions easier to read and understand"
+        },
+        {
+          "title": "Comparison Operators",
+          "description": "Use === and !== for type-safe comparisons",
+          "correct": "<?php\n\nif ($value === 0) {\n    // Exactly zero\n}\n\nif ($user !== null) {\n    // User exists\n}",
+          "incorrect": "<?php\n\nif ($value == 0) {  // Matches 0, false, '', etc.\n    // Exactly zero\n}\n\nif ($user != null) {\n    // User exists\n}",
+          "reason": "Strict comparison prevents type coercion bugs"
+        },
+        {
+          "title": "Assignment in Conditions",
+          "description": "Avoid assignment in conditions, use separate lines",
+          "correct": "<?php\n\n$user = getUser();\nif ($user !== null) {\n    processUser($user);\n}",
+          "incorrect": "<?php\n\nif ($user = getUser()) {  // Assignment, not comparison!\n    processUser($user);\n}",
+          "reason": "Prevents confusion between = and =="
+        },
+        {
+          "title": "Ternary Operator",
+          "description": "Format ternary operators for readability",
+          "correct": "<?php\n\n$status = $isActive ? 'Active' : 'Inactive';\n\n// For complex conditions, use multiple lines\n$message = $user->isAdmin()\n    ? 'Admin access granted'\n    : 'Regular user access';",
+          "incorrect": "<?php\n\n$status=$isActive?'Active':'Inactive';\n\n$message=$user->isAdmin()?'Admin access granted':'Regular user access';",
+          "reason": "Proper spacing and line breaks improve readability"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Arrays",
+      "icon": "📊",
+      "psr": "PSR-12",
+      "description": "Array declaration and formatting standards",
+      "rules": [
+        {
+          "title": "Short Array Syntax",
+          "description": "Use [] instead of array() for PHP 5.4+",
+          "correct": "<?php\n\n$users = ['John', 'Jane', 'Bob'];\n\n$config = [\n    'host' => 'localhost',\n    'port' => 3306,\n    'database' => 'mydb',\n];",
+          "incorrect": "<?php\n\n$users = array('John', 'Jane', 'Bob');\n\n$config = array(\n    'host' => 'localhost',\n    'port' => 3306,\n    'database' => 'mydb',\n);",
+          "reason": "Shorter syntax is preferred in modern PHP code"
+        },
+        {
+          "title": "Multi-line Arrays",
+          "description": "One element per line with trailing comma",
+          "correct": "<?php\n\n$user = [\n    'name' => 'John Doe',\n    'email' => 'john@example.com',\n    'age' => 30,\n    'roles' => ['admin', 'editor'],\n];",
+          "incorrect": "<?php\n\n$user = ['name' => 'John Doe', 'email' => 'john@example.com', 'age' => 30, 'roles' => ['admin', 'editor']];",
+          "reason": "One element per line makes arrays easier to read and diff"
+        },
+        {
+          "title": "Trailing Comma",
+          "description": "Always add trailing comma in multi-line arrays",
+          "correct": "<?php\n\n$colors = [\n    'red',\n    'green',\n    'blue',\n];  // Trailing comma",
+          "incorrect": "<?php\n\n$colors = [\n    'red',\n    'green',\n    'blue'\n];  // No trailing comma",
+          "reason": "Makes adding new elements cleaner in version control"
+        },
+        {
+          "title": "Array Spacing",
+          "description": "Space after =>, no space inside brackets for short arrays",
+          "correct": "<?php\n\n$short = [1, 2, 3];\n$assoc = ['key' => 'value'];\n\n$config = [\n    'database' => [\n        'host' => 'localhost',\n        'port' => 3306,\n    ],\n];",
+          "incorrect": "<?php\n\n$short = [ 1, 2, 3 ];\n$assoc = ['key'=>'value'];\n\n$config = [\n    'database' => [\n        'host'=>'localhost',\n        'port'=>3306,\n    ]\n];",
+          "reason": "Consistent spacing improves code consistency"
+        }
+      ]
+    }
+  ],
+  "best_practices": {
+    "title": "PHP Best Practices Summary",
+    "practices": [
+      "✓ Always use type declarations for parameters and return types",
+      "✓ Use strict types: declare(strict_types=1) at the top of files",
+      "✓ Follow PSR-4 autoloading standard for class organization",
+      "✓ Use dependency injection instead of global variables",
+      "✓ Write self-documenting code with clear names",
+      "✓ Use DocBlocks for complex functions and classes",
+      "✓ Enable error reporting during development",
+      "✓ Use composer for dependency management",
+      "✓ Follow SOLID principles in OOP design",
+      "✓ Write unit tests for critical functionality"
+    ]
+  }
+}

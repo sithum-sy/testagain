@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP Forms</title>
+</head>
+
+<body>
+    <h1>User Information Form</h1>
+
+    <form action="27_forms.php" method="post">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+        <br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <br><br>
+
+        <label for="civilStatus">Civil Status:</label>
+        <select id="civilStatus" name="civilStatus" required>
+            <option value="single">Single</option>
+            <option value="married">Married</option>
+            <option value="divorced">Divorced</option>
+            <option value="widowed">Widowed</option>
+        </select>
+        <br><br>
+
+        <label for="employmentStatus">Employment Status:</label>
+        <input type="radio" id="employed" name="employmentStatus" value="Employed" required>
+        <label for="employed">Employed</label>
+        <input type="radio" id="unemployed" name="employmentStatus" value="Unemployed">
+        <label for="unemployed">Unemployed</label>
+        <input type="radio" id="student" name="employmentStatus" value="Student">
+        <label for="student">Student</label>
+        <br><br>
+
+        <label for="languages">Languages:</label>
+        <input type="checkbox" id="english" name="languages[]" value="English">
+        <label for="english">English</label>
+        <input type="checkbox" id="sinhala" name="languages[]" value="Sinhala">
+        <label for="sinhala">Sinhala</label>
+        <input type="checkbox" id="tamil" name="languages[]" value="Tamil">
+        <label for="tamil">Tamil</label>
+        <br><br>
+
+        <label for="comments">Comments:</label>
+        <br>
+        <textarea id="comments" name="comments" rows="4" cols="50"></textarea>
+        <br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+
+    <!--
+        The form data will be sent to 27_forms.php for processing
+        Make sure to create 27_forms.php to handle the form submission
+        and display the submitted data.
+
+        Difference between POST and GET methods:
+        POST method sends data in the request body, suitable for sensitive data.
+        GET method appends data to the URL, suitable for non-sensitive data and bookmarking.
+        POST is generally preferred for form submissions due to better security and data handling.
+        GET is limited in the amount of data it can send.
+        Use POST for actions that change server state (e.g., form submissions).
+        Use GET for actions that retrieve data without side effects (e.g., search queries).
+        Always validate and sanitize user input to prevent security vulnerabilities.
+        Use prepared statements for database queries to avoid SQL injection attacks.
+    -->
+
+</body>
+
+</html>

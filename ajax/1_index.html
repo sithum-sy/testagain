@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple AJAX Demo - Witcher 3</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #textContent {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            min-height: 50px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        #xmlTable {
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simple AJAX Demo - Witcher 3</h1>
+
+    <!-- Buttons to trigger AJAX requests -->
+    <div class="button-container">
+        <button onclick="changeText()">Change Text</button>
+        <button onclick="showXML()">Show XML</button>
+    </div>
+
+    <!-- Display area for text content -->
+    <div id="textContent">
+        <p>Click "Change Text" to load content from a text file using AJAX</p>
+    </div>
+
+    <!-- Display area for XML table -->
+    <div id="xmlTable"></div>
+
+    <script>
+        // Function 1: Load text from a file using AJAX
+        function changeText() {
+            // Step 1: Create XMLHttpRequest object
+            var xmlhttp = new XMLHttpRequest();
+
+            // Step 2: Define what happens when response is received
+            xmlhttp.onreadystatechange = function() {
+                // Check if request is complete (readyState 4) and successful (status 200)
+                if (xmlhttp.readyState == 4 && xmlhttp.status == 200) {
+                    // Update the div with the text content from the file
+                    document.getElementById("textContent").innerHTML = xmlhttp.responseText;
+                }
+            };
+
+            // Step 3: Open connection to the file
+            // Parameters: method, URL, async (true = asynchronous)
+            xmlhttp.open("GET", "witcher_text.txt", true);
+
+            // Step 4: Send the request
+            xmlhttp.send();
+        }
+
+        // Function 2: Load and parse XML data, then display as a table
+        function showXML() {
+            // Step 1: Create XMLHttpRequest object
+            var xmlhttp = new XMLHttpRequest();
+
+            // Step 2: Define what happens when response is received
+            xmlhttp.onreadystatechange = function() {
+                // Check if request is complete and successful
+                if (xmlhttp.readyState == 4 && xmlhttp.status == 200) {
+                    // Parse the XML response
+                    var xmlDoc = xmlhttp.responseXML;
+                    
+                    // Get all character elements from XML
+                    var characters = xmlDoc.getElementsByTagName("character");
+                    
+                    // Start building HTML table
+                    var table = "<table>";
+                    table += "<tr><th>Name</th><th>Role</th><th>Level</th></tr>";
+                    
+                    // Loop through each character and create table rows
+                    for (var i = 0; i < characters.length; i++) {
+                        // Extract data from XML elements
+                        var name = characters[i].getElementsByTagName("name")[0].childNodes[0].nodeValue;
+                        var role = characters[i].getElementsByTagName("role")[0].childNodes[0].nodeValue;
+                        var level = characters[i].getElementsByTagName("level")[0].childNodes[0].nodeValue;
+                        
+                        // Add row to table
+                        table += "<tr>";
+                        table += "<td>" + name + "</td>";
+                        table += "<td>" + role + "</td>";
+                        table += "<td>" + level + "</td>";
+                        table += "</tr>";
+                    }
+                    
+                    table += "</table>";
+                    
+                    // Display the table in the xmlTable div
+                    document.getElementById("xmlTable").innerHTML = table;
+                }
+            };
+
+            // Step 3: Open connection to the XML file
+            xmlhttp.open("GET", "witcher_data.xml", true);
+
+            // Step 4: Send the request
+            xmlhttp.send();
+        }
+    </script>
+</body>
+</html>

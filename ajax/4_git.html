@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Commands Tutorial - JSON & AJAX Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        h1 {
+            color: #667eea;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .about-section {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .feature-item {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            border-left: 3px solid #667eea;
+        }
+        .search-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+        .search-bar input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .category-nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .category-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 150px;
+        }
+        .category-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .category-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .content-area {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            min-height: 400px;
+        }
+        .category-section {
+            margin-bottom: 40px;
+        }
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        .category-icon {
+            font-size: 32px;
+        }
+        .category-title {
+            font-size: 28px;
+            color: #667eea;
+            font-weight: bold;
+        }
+        .category-desc {
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .command-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s;
+        }
+        .command-card:hover {
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+        .command-name {
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            font-weight: bold;
+            color: #e94560;
+            background: #2d2d2d;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        .command-description {
+            margin: 10px 0;
+            color: #333;
+            line-height: 1.6;
+        }
+        .command-example {
+            background: #2d2d2d;
+            color: #4CAF50;
+            padding: 12px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            white-space: pre-line;
+            font-size: 14px;
+        }
+        .command-usage {
+            color: #666;
+            font-style: italic;
+            margin-top: 8px;
+            padding-left: 15px;
+            border-left: 3px solid #ddd;
+        }
+        .workflow-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        .workflow-title {
+            font-size: 24px;
+            color: #c72f47;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .workflow-steps {
+            list-style: none;
+        }
+        .workflow-steps li {
+            padding: 10px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+        .github-setup {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        .github-setup-title {
+            font-size: 28px;
+            color: #4a148c;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .github-setup-desc {
+            text-align: center;
+            color: #555;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+        .setup-step {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 5px solid #6366f1;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .step-number {
+            display: inline-block;
+            background: #6366f1;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .step-title {
+            font-size: 20px;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .step-description {
+            color: #666;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        .step-commands {
+            background: #2d2d2d;
+            color: #4CAF50;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin-top: 10px;
+            white-space: pre-line;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+        .step-commands:empty {
+            display: none;
+        }
+        .loading {
+            text-align: center;
+            color: #667eea;
+            font-size: 18px;
+            padding: 50px;
+        }
+        .no-results {
+            text-align: center;
+            color: #666;
+            padding: 50px;
+            font-size: 18px;
+        }
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🔧 Git Commands Tutorial</h1>
+            <p class="subtitle">Interactive guide powered by JSON & AJAX</p>
+            <div id="aboutSection"></div>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="🔍 Search commands... (e.g., commit, branch, push)" onkeyup="searchCommands()">
+        </div>
+
+        <!-- Category Navigation -->
+        <div class="category-nav" id="categoryNav">
+            <button class="category-btn active" onclick="showAllCategories()">📚 All Commands</button>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area" id="contentArea">
+            <div class="loading">Loading Git commands from JSON file...</div>
+        </div>
+
+        <!-- Workflow Section -->
+        <div id="workflowSection"></div>
+
+        <!-- GitHub Setup Guide Section -->
+        <div id="githubSetupSection"></div>
+    </div>
+
+    <script>
+        // Global variable to store JSON data
+        var gitData = null;
+
+        // Function to load JSON data using AJAX
+        function loadGitData() {
+            // Step 1: Create XMLHttpRequest object
+            var xhr = new XMLHttpRequest();
+
+            // Step 2: Define callback for when data is loaded
+            xhr.onreadystatechange = function() {
+                // Check if request is complete and successful
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    // Step 3: Parse JSON response into JavaScript object
+                    gitData = JSON.parse(xhr.responseText);
+                    
+                    // Step 4: Display the data on page
+                    displayAboutSection();
+                    displayCategoryButtons();
+                    displayAllCategories();
+                    displayWorkflow();
+                    displayGitHubSetup();
+                }
+            };
+
+            // Step 5: Open connection to JSON file
+            xhr.open('GET', 'git_commands.json', true);
+
+            // Step 6: Send the request
+            xhr.send();
+        }
+
+        // Function to display About section
+        function displayAboutSection() {
+            var about = gitData.about;
+            var html = '<div class="about-section">';
+            html += '<p><strong>' + about.description + '</strong></p>';
+            html += '<div class="features-grid">';
+            
+            // Loop through features array
+            for (var i = 0; i < about.features.length; i++) {
+                html += '<div class="feature-item">✓ ' + about.features[i] + '</div>';
+            }
+            
+            html += '</div></div>';
+            
+            document.getElementById('aboutSection').innerHTML = html;
+        }
+
+        // Function to create category navigation buttons
+        function displayCategoryButtons() {
+            var categories = gitData.categories;
+            var nav = document.getElementById('categoryNav');
+            
+            // Loop through all categories and create buttons
+            for (var i = 0; i < categories.length; i++) {
+                var category = categories[i];
+                var btn = document.createElement('button');
+                btn.className = 'category-btn';
+                btn.innerHTML = category.icon + ' ' + category.name;
+                btn.setAttribute('data-category-id', category.id);
+                
+                // Add click event to filter by category
+                btn.onclick = (function(catId) {
+                    return function() {
+                        showCategory(catId);
+                    };
+                })(category.id);
+                
+                nav.appendChild(btn);
+            }
+        }
+
+        // Function to display all categories and commands
+        function displayAllCategories() {
+            var categories = gitData.categories;
+            var html = '';
+            
+            // Loop through each category
+            for (var i = 0; i < categories.length; i++) {
+                html += buildCategoryHTML(categories[i]);
+            }
+            
+            document.getElementById('contentArea').innerHTML = html;
+            setActiveButton('all');
+        }
+
+        // Function to build HTML for a single category
+        function buildCategoryHTML(category) {
+            var html = '<div class="category-section">';
+            
+            // Category header
+            html += '<div class="category-header">';
+            html += '<span class="category-icon">' + category.icon + '</span>';
+            html += '<h2 class="category-title">' + category.name + '</h2>';
+            html += '<span class="badge">' + category.commands.length + ' commands</span>';
+            html += '</div>';
+            html += '<p class="category-desc">' + category.description + '</p>';
+            
+            // Loop through commands in this category
+            for (var j = 0; j < category.commands.length; j++) {
+                var cmd = category.commands[j];
+                
+                html += '<div class="command-card">';
+                html += '<div class="command-name">$ ' + cmd.command + '</div>';
+                html += '<div class="command-description">' + cmd.description + '</div>';
+                html += '<div class="command-example">' + cmd.example + '</div>';
+                html += '<div class="command-usage">💡 Usage: ' + cmd.usage + '</div>';
+                html += '</div>';
+            }
+            
+            html += '</div>';
+            return html;
+        }
+
+        // Function to show specific category
+        function showCategory(categoryId) {
+            var categories = gitData.categories;
+            
+            // Find the category by ID
+            for (var i = 0; i < categories.length; i++) {
+                if (categories[i].id === categoryId) {
+                    var html = buildCategoryHTML(categories[i]);
+                    document.getElementById('contentArea').innerHTML = html;
+                    setActiveButton(categoryId);
+                    return;
+                }
+            }
+        }
+
+        // Function to show all categories
+        function showAllCategories() {
+            displayAllCategories();
+            document.getElementById('searchInput').value = '';
+        }
+
+        // Function to set active button style
+        function setActiveButton(categoryId) {
+            var buttons = document.querySelectorAll('.category-btn');
+            
+            // Remove active class from all buttons
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+            
+            // Add active class to selected button
+            if (categoryId === 'all') {
+                buttons[0].classList.add('active');
+            } else {
+                for (var i = 0; i < buttons.length; i++) {
+                    if (buttons[i].getAttribute('data-category-id') == categoryId) {
+                        buttons[i].classList.add('active');
+                        break;
+                    }
+                }
+            }
+        }
+
+        // Function to search commands
+        function searchCommands() {
+            var searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            // If search is empty, show all
+            if (searchTerm === '') {
+                displayAllCategories();
+                return;
+            }
+            
+            var categories = gitData.categories;
+            var html = '';
+            var resultsFound = false;
+            
+            // Loop through all categories and commands
+            for (var i = 0; i < categories.length; i++) {
+                var category = categories[i];
+                var matchingCommands = [];
+                
+                // Find commands that match search term
+                for (var j = 0; j < category.commands.length; j++) {
+                    var cmd = category.commands[j];
+                    
+                    // Search in command, description, example, and usage
+                    if (cmd.command.toLowerCase().indexOf(searchTerm) !== -1 ||
+                        cmd.description.toLowerCase().indexOf(searchTerm) !== -1 ||
+                        cmd.example.toLowerCase().indexOf(searchTerm) !== -1 ||
+                        cmd.usage.toLowerCase().indexOf(searchTerm) !== -1) {
+                        matchingCommands.push(cmd);
+                    }
+                }
+                
+                // If category has matching commands, display them
+                if (matchingCommands.length > 0) {
+                    resultsFound = true;
+                    html += '<div class="category-section">';
+                    html += '<div class="category-header">';
+                    html += '<span class="category-icon">' + category.icon + '</span>';
+                    html += '<h2 class="category-title">' + category.name + '</h2>';
+                    html += '<span class="badge">' + matchingCommands.length + ' results</span>';
+                    html += '</div>';
+                    
+                    // Display matching commands
+                    for (var k = 0; k < matchingCommands.length; k++) {
+                        var cmd = matchingCommands[k];
+                        html += '<div class="command-card">';
+                        html += '<div class="command-name">$ ' + cmd.command + '</div>';
+                        html += '<div class="command-description">' + cmd.description + '</div>';
+                        html += '<div class="command-example">' + cmd.example + '</div>';
+                        html += '<div class="command-usage">💡 Usage: ' + cmd.usage + '</div>';
+                        html += '</div>';
+                    }
+                    
+                    html += '</div>';
+                }
+            }
+            
+            // Show results or "no results" message
+            if (resultsFound) {
+                document.getElementById('contentArea').innerHTML = html;
+            } else {
+                document.getElementById('contentArea').innerHTML = 
+                    '<div class="no-results">No commands found for "' + searchTerm + '"</div>';
+            }
+            
+            // Remove active state from category buttons during search
+            var buttons = document.querySelectorAll('.category-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+        }
+
+        // Function to display workflow section
+        function displayWorkflow() {
+            var workflow = gitData.workflow;
+            var html = '<div class="workflow-section">';
+            html += '<div class="workflow-title">📋 ' + workflow.title + '</div>';
+            html += '<ul class="workflow-steps">';
+            
+            // Loop through workflow steps
+            for (var i = 0; i < workflow.steps.length; i++) {
+                html += '<li>' + workflow.steps[i] + '</li>';
+            }
+            
+            html += '</ul></div>';
+            
+            document.getElementById('workflowSection').innerHTML = html;
+        }
+
+        // Function to display GitHub setup guide
+        function displayGitHubSetup() {
+            var setup = gitData.github_setup;
+            var html = '<div class="github-setup">';
+            html += '<div class="github-setup-title">' + setup.title + '</div>';
+            html += '<div class="github-setup-desc">' + setup.description + '</div>';
+            
+            // Loop through setup steps
+            for (var i = 0; i < setup.steps.length; i++) {
+                var step = setup.steps[i];
+                
+                html += '<div class="setup-step">';
+                html += '<div><span class="step-number">' + step.step + '</span>';
+                html += '<span class="step-title">' + step.title + '</span></div>';
+                html += '<div class="step-description">' + step.description + '</div>';
+                
+                // Display commands if available
+                if (step.commands && step.commands.length > 0) {
+                    html += '<div class="step-commands">';
+                    for (var j = 0; j < step.commands.length; j++) {
+                        html += step.commands[j];
+                        if (j < step.commands.length - 1) {
+                            html += '\n';
+                        }
+                    }
+                    html += '</div>';
+                }
+                
+                html += '</div>';
+            }
+            
+            html += '</div>';
+            
+            document.getElementById('githubSetupSection').innerHTML = html;
+        }
+
+        // Load data when page loads
+        window.onload = function() {
+            loadGitData();
+        };
+    </script>
+</body>
+</html>

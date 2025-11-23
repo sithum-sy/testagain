@@ -1,0 +1,52 @@
+{
+  "games": [
+    {
+      "id": 1,
+      "title": "The Witcher 3: Wild Hunt",
+      "developer": "CD Projekt Red",
+      "releaseYear": 2015,
+      "platform": ["PC", "PlayStation", "Xbox", "Nintendo Switch"],
+      "genre": "Action RPG",
+      "protagonist": "Geralt of Rivia",
+      "description": "An open-world action RPG that follows Geralt of Rivia as he searches for his adopted daughter Ciri while navigating a war-torn fantasy world.",
+      "features": [
+        "Massive open world with rich environments",
+        "Deep branching storylines with meaningful choices",
+        "Complex combat system with signs and swordplay",
+        "Detailed character progression and crafting",
+        "Two major expansion packs: Hearts of Stone and Blood and Wine"
+      ],
+      "awards": [
+        "Game of the Year 2015",
+        "Best RPG",
+        "Best Story",
+        "Best Game Direction"
+      ],
+      "rating": 9.5,
+      "status": "Released"
+    },
+    {
+      "id": 2,
+      "title": "The Witcher 4 (Project Polaris)",
+      "developer": "CD Projekt Red",
+      "releaseYear": 2025,
+      "platform": ["PC", "PlayStation 5", "Xbox Series X/S"],
+      "genre": "Action RPG",
+      "protagonist": "To be announced (possibly Ciri)",
+      "description": "The next chapter in The Witcher saga, built on Unreal Engine 5. Expected to continue the rich storytelling tradition with a new protagonist.",
+      "features": [
+        "Built on Unreal Engine 5 for next-gen graphics",
+        "New protagonist and fresh story arc",
+        "Enhanced combat and RPG mechanics",
+        "Larger and more immersive open world",
+        "Advanced AI and dynamic weather systems"
+      ],
+      "awards": [
+        "Most Anticipated RPG 2025",
+        "Best of E3 (Upcoming)"
+      ],
+      "rating": null,
+      "status": "In Development"
+    }
+  ]
+}

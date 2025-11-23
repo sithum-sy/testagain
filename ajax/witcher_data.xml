@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<witcher_characters>
+    <character>
+        <name>Geralt of Rivia</name>
+        <role>Witcher</role>
+        <level>30</level>
+    </character>
+    <character>
+        <name>Yennefer</name>
+        <role>Sorceress</role>
+        <level>25</level>
+    </character>
+    <character>
+        <name>Ciri</name>
+        <role>Princess</role>
+        <level>28</level>
+    </character>
+    <character>
+        <name>Triss Merigold</name>
+        <role>Sorceress</role>
+        <level>24</level>
+    </character>
+</witcher_characters>

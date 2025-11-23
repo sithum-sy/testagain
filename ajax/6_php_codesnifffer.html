@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP CodeSniffer & PHPDocumentor Tutorial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        header {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        h1 {
+            color: #667eea;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+        .tools-intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+        .tool-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        .tool-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        .tool-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .tool-purpose {
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .tool-commands {
+            color: #667eea;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .tabs {
+            display: flex;
+            gap: 15px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        .tab-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .tab-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .content-box {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .section-title {
+            font-size: 32px;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .section-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .what-is {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #2196f3;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .feature-card {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        .feature-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .feature-desc {
+            color: #555;
+            margin-bottom: 5px;
+        }
+        .feature-example {
+            color: #666;
+            font-style: italic;
+            font-size: 14px;
+        }
+        .install-section {
+            margin: 30px 0;
+        }
+        .install-method {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #4caf50;
+        }
+        .method-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #4caf50;
+            margin-bottom: 10px;
+        }
+        .code-block {
+            background: #2d2d2d;
+            color: #4CAF50;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            white-space: pre-line;
+            overflow-x: auto;
+        }
+        .method-note {
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+        }
+        .commands-list {
+            margin: 30px 0;
+        }
+        .command-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #ff9800;
+        }
+        .command-code {
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            color: #e94560;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .command-desc {
+            color: #555;
+            margin-bottom: 5px;
+        }
+        .command-output {
+            background: #2d2d2d;
+            color: #4CAF50;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .example-section {
+            margin: 30px 0;
+        }
+        .code-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .code-box {
+            background: #2d2d2d;
+            padding: 20px;
+            border-radius: 10px;
+            position: relative;
+        }
+        .code-label {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .bad-label {
+            background: #f44336;
+            color: white;
+        }
+        .good-label {
+            background: #4caf50;
+            color: white;
+        }
+        .code-content {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #e6e6e6;
+            white-space: pre;
+            margin-top: 30px;
+            overflow-x: auto;
+        }
+        .violations-list, .fixes-list {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .violations-list {
+            border-left: 5px solid #ff9800;
+        }
+        .fixes-list {
+            background: #d4edda;
+            border-left: 5px solid #4caf50;
+        }
+        .violations-list li, .fixes-list li {
+            padding: 8px 0;
+            color: #333;
+        }
+        .workflow-section {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        .workflow-title {
+            font-size: 32px;
+            color: #0d47a1;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .workflow-steps {
+            display: grid;
+            gap: 15px;
+        }
+        .workflow-step {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: start;
+            gap: 20px;
+        }
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .step-content {
+            flex: 1;
+        }
+        .step-action {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .step-command {
+            font-family: 'Courier New', monospace;
+            background: #2d2d2d;
+            color: #4CAF50;
+            padding: 8px 12px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 8px 0;
+        }
+        .step-desc {
+            color: #666;
+        }
+        .docblock-examples {
+            margin: 30px 0;
+        }
+        .docblock-example {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #2196f3;
+        }
+        .example-type {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2196f3;
+            margin-bottom: 15px;
+        }
+        .tags-list {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .tags-list div {
+            padding: 8px 0;
+            color: #333;
+            font-family: 'Courier New', monospace;
+        }
+        .loading {
+            text-align: center;
+            color: #667eea;
+            font-size: 20px;
+            padding: 50px;
+        }
+        @media (max-width: 768px) {
+            .tools-intro, .code-comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🛠️ PHP Development Tools</h1>
+            <p class="subtitle">Master PHP CodeSniffer & PHPDocumentor with JSON & AJAX</p>
+            <div id="introSection"></div>
+        </header>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('phpcs')">🔍 PHP CodeSniffer</button>
+            <button class="tab-btn" onclick="showTab('phpdoc')">📚 PHPDocumentor</button>
+            <button class="tab-btn" onclick="showTab('workflow')">🔄 Workflow</button>
+        </div>
+
+        <!-- PHP CodeSniffer Tab -->
+        <div id="phpcs-tab" class="tab-content active">
+            <div class="content-box">
+                <div class="section-title" id="phpcs-title"></div>
+                <div class="section-subtitle" id="phpcs-subtitle"></div>
+                <div class="what-is" id="phpcs-what"></div>
+                
+                <h2 style="color: #667eea; font-size: 28px; margin: 30px 0 20px 0;">Features</h2>
+                <div class="features-grid" id="phpcs-features"></div>
+
+                <h2 style="color: #667eea; font-size: 28px; margin: 30px 0 20px 0;">Installation</h2>
+                <div class="install-section" id="phpcs-install"></div>
+
+                <h2 style="color: #667eea; font-size: 28px; margin: 30px 0 20px 0;">Common Commands</h2>
+                <div class="commands-list" id="phpcs-commands"></div>
+
+                <h2 style="color: #667eea; font-size: 28px; margin: 30px 0 20px 0;">Before & After Example</h2>
+                <div class="example-section" id="phpcs-example"></div>
+
+                <h2 style="color: #667eea; font-size: 28px; margin: 30px 0 20px 0;">Configuration File</h2>
+                <div id="phpcs-config"></div>
+            </div>
+        </div>
+
+        <!-- PHPDocumentor Tab -->
+        <div id="phpdoc-tab" class="tab-content">
+            <div class="content-box">
+                <div class="section-title" id="phpdoc-title"></div>
+                <div class="section-subtitle" id="phpdoc-subtitle"></div>
+                <div class="what-is" id="phpdoc-what"></div>
+
+                <h2 style="color: #667eea; font-size: 28px; margin: 30px 0 20px 0;">Features</h2>
+                <div class="features-grid" id="phpdoc-features"></div>
+
+                <h2 style="color: #667eea; font-size: 28px; margin: 30px 0 20px 0;">Installation</h2>
+                <div class="install-section" id="phpdoc-install"></div>
+
+                <h2 style="color: #667eea; font-size: 28px; margin: 30px 0 20px 0;">Common Commands</h2>
+                <div class="commands-list" id="phpdoc-commands"></div>
+
+                <h2 style="color: #667eea; font-size: 28px; margin: 30px 0 20px 0;">DocBlock Examples</h2>
+                <div class="docblock-examples" id="phpdoc-docblocks"></div>
+
+                <h2 style="color: #667eea; font-size: 28px; margin: 30px 0 20px 0;">Complete Example</h2>
+                <div id="phpdoc-example"></div>
+
+                <h2 style="color: #667eea; font-size: 28px; margin: 30px 0 20px 0;">Configuration File</h2>
+                <div id="phpdoc-config"></div>
+            </div>
+        </div>
+
+        <!-- Workflow Tab -->
+        <div id="workflow-tab" class="tab-content">
+            <div class="workflow-section" id="workflow-section"></div>
+        </div>
+    </div>
+
+    <script>
+        // Global variable to store JSON data
+        var toolsData = null;
+
+        // Function to load JSON data using AJAX
+        function loadToolsData() {
+            // Step 1: Create XMLHttpRequest object
+            var xhr = new XMLHttpRequest();
+
+            // Step 2: Define callback function
+            xhr.onreadystatechange = function() {
+                // Check if request is complete and successful
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    // Step 3: Parse JSON response
+                    toolsData = JSON.parse(xhr.responseText);
+                    
+                    // Step 4: Display all data
+                    displayIntroduction();
+                    displayPHPCS();
+                    displayPHPDoc();
+                    displayWorkflow();
+                }
+            };
+
+            // Step 5: Open connection to JSON file
+            xhr.open('GET', 'php_tools.json', true);
+
+            // Step 6: Send the request
+            xhr.send();
+        }
+
+        // Display introduction section
+        function displayIntroduction() {
+            var intro = toolsData.introduction;
+            var html = '<div class="tools-intro">';
+            
+            // Loop through tools
+            for (var i = 0; i < intro.tools.length; i++) {
+                var tool = intro.tools[i];
+                html += '<div class="tool-card">';
+                html += '<div class="tool-icon">' + tool.icon + '</div>';
+                html += '<div class="tool-name">' + tool.name + '</div>';
+                html += '<div class="tool-purpose">' + tool.purpose + '</div>';
+                html += '<div class="tool-commands">' + tool.commands + '</div>';
+                html += '</div>';
+            }
+            
+            html += '</div>';
+            document.getElementById('introSection').innerHTML = html;
+        }
+
+        // Display PHP CodeSniffer content
+        function displayPHPCS() {
+            var phpcs = toolsData.phpcs;
+            
+            // Title and subtitle
+            document.getElementById('phpcs-title').textContent = phpcs.title;
+            document.getElementById('phpcs-subtitle').textContent = phpcs.subtitle;
+            document.getElementById('phpcs-what').textContent = phpcs.what;
+            
+            // Features
+            var featuresHTML = '';
+            for (var i = 0; i < phpcs.features.length; i++) {
+                var f = phpcs.features[i];
+                featuresHTML += '<div class="feature-card">';
+                featuresHTML += '<div class="feature-icon">' + f.icon + '</div>';
+                featuresHTML += '<div class="feature-title">' + f.title + '</div>';
+                featuresHTML += '<div class="feature-desc">' + f.description + '</div>';
+                featuresHTML += '<div class="feature-example">💡 ' + f.example + '</div>';
+                featuresHTML += '</div>';
+            }
+            document.getElementById('phpcs-features').innerHTML = featuresHTML;
+            
+            // Installation
+            var installHTML = '';
+            for (var i = 0; i < phpcs.installation.methods.length; i++) {
+                var method = phpcs.installation.methods[i];
+                installHTML += '<div class="install-method">';
+                installHTML += '<div class="method-name">' + method.name + '</div>';
+                installHTML += '<div class="code-block">' + method.steps.join('\n') + '</div>';
+                installHTML += '<div class="method-note">' + method.note + '</div>';
+                installHTML += '</div>';
+            }
+            document.getElementById('phpcs-install').innerHTML = installHTML;
+            
+            // Commands
+            var commandsHTML = '';
+            for (var i = 0; i < phpcs.commands.length; i++) {
+                var cmd = phpcs.commands[i];
+                commandsHTML += '<div class="command-item">';
+                commandsHTML += '<div class="command-code">$ ' + cmd.command + '</div>';
+                commandsHTML += '<div class="command-desc">' + cmd.description + '</div>';
+                commandsHTML += '<div class="command-output">' + cmd.output + '</div>';
+                commandsHTML += '</div>';
+            }
+            document.getElementById('phpcs-commands').innerHTML = commandsHTML;
+            
+            // Example
+            var exampleHTML = '<div class="code-comparison">';
+            exampleHTML += '<div class="code-box">';
+            exampleHTML += '<div class="code-label bad-label">✗ BAD CODE</div>';
+            exampleHTML += '<pre class="code-content">' + escapeHtml(phpcs.example.bad_code) + '</pre>';
+            exampleHTML += '</div>';
+            exampleHTML += '<div class="code-box">';
+            exampleHTML += '<div class="code-label good-label">✓ FIXED CODE</div>';
+            exampleHTML += '<pre class="code-content">' + escapeHtml(phpcs.example.fixed_code) + '</pre>';
+            exampleHTML += '</div>';
+            exampleHTML += '</div>';
+            
+            exampleHTML += '<div class="violations-list">';
+            exampleHTML += '<h3 style="margin-bottom: 15px;">❌ Violations Found:</h3><ul>';
+            for (var i = 0; i < phpcs.example.violations.length; i++) {
+                exampleHTML += '<li>' + phpcs.example.violations[i] + '</li>';
+            }
+            exampleHTML += '</ul></div>';
+            
+            exampleHTML += '<div class="fixes-list">';
+            exampleHTML += '<h3 style="margin-bottom: 15px;">✅ Fixes Applied:</h3><ul>';
+            for (var i = 0; i < phpcs.example.fixes_applied.length; i++) {
+                exampleHTML += '<li>' + phpcs.example.fixes_applied[i] + '</li>';
+            }
+            exampleHTML += '</ul></div>';
+            
+            document.getElementById('phpcs-example').innerHTML = exampleHTML;
+            
+            // Config
+            var configHTML = '<div class="install-method">';
+            configHTML += '<div class="method-name">' + phpcs.config.title + '</div>';
+            configHTML += '<p style="margin-bottom: 15px;">' + phpcs.config.description + '</p>';
+            configHTML += '<div class="code-block">' + escapeHtml(phpcs.config.code) + '</div>';
+            configHTML += '<div class="method-note">📝 ' + phpcs.config.usage + '</div>';
+            configHTML += '</div>';
+            document.getElementById('phpcs-config').innerHTML = configHTML;
+        }
+
+        // Display PHPDocumentor content
+        function displayPHPDoc() {
+            var phpdoc = toolsData.phpdoc;
+            
+            // Title and subtitle
+            document.getElementById('phpdoc-title').textContent = phpdoc.title;
+            document.getElementById('phpdoc-subtitle').textContent = phpdoc.subtitle;
+            document.getElementById('phpdoc-what').textContent = phpdoc.what;
+            
+            // Features
+            var featuresHTML = '';
+            for (var i = 0; i < phpdoc.features.length; i++) {
+                var f = phpdoc.features[i];
+                featuresHTML += '<div class="feature-card">';
+                featuresHTML += '<div class="feature-icon">' + f.icon + '</div>';
+                featuresHTML += '<div class="feature-title">' + f.title + '</div>';
+                featuresHTML += '<div class="feature-desc">' + f.description + '</div>';
+                featuresHTML += '<div class="feature-example">💡 ' + f.example + '</div>';
+                featuresHTML += '</div>';
+            }
+            document.getElementById('phpdoc-features').innerHTML = featuresHTML;
+            
+            // Installation
+            var installHTML = '';
+            for (var i = 0; i < phpdoc.installation.methods.length; i++) {
+                var method = phpdoc.installation.methods[i];
+                installHTML += '<div class="install-method">';
+                installHTML += '<div class="method-name">' + method.name + '</div>';
+                installHTML += '<div class="code-block">' + method.steps.join('\n') + '</div>';
+                installHTML += '<div class="method-note">' + method.note + '</div>';
+                installHTML += '</div>';
+            }
+            document.getElementById('phpdoc-install').innerHTML = installHTML;
+            
+            // Commands
+            var commandsHTML = '';
+            for (var i = 0; i < phpdoc.commands.length; i++) {
+                var cmd = phpdoc.commands[i];
+                commandsHTML += '<div class="command-item">';
+                commandsHTML += '<div class="command-code">$ ' + cmd.command + '</div>';
+                commandsHTML += '<div class="command-desc">' + cmd.description + '</div>';
+                commandsHTML += '<div class="command-output">' + cmd.output + '</div>';
+                commandsHTML += '</div>';
+            }
+            document.getElementById('phpdoc-commands').innerHTML = commandsHTML;
+            
+            // DocBlock Examples
+            var docblockHTML = '';
+            for (var i = 0; i < phpdoc.docblock.examples.length; i++) {
+                var ex = phpdoc.docblock.examples[i];
+                docblockHTML += '<div class="docblock-example">';
+                docblockHTML += '<div class="example-type">' + ex.type + '</div>';
+                docblockHTML += '<div class="code-block">' + escapeHtml(ex.code) + '</div>';
+                docblockHTML += '</div>';
+            }
+            docblockHTML += '<div class="tags-list">';
+            docblockHTML += '<h3 style="margin-bottom: 15px; color: #2196f3;">📌 Common DocBlock Tags:</h3>';
+            for (var i = 0; i < phpdoc.docblock.tags.length; i++) {
+                docblockHTML += '<div>' + phpdoc.docblock.tags[i] + '</div>';
+            }
+            docblockHTML += '</div>';
+            document.getElementById('phpdoc-docblocks').innerHTML = docblockHTML;
+            
+            // Complete Example
+            var exampleHTML = '<div class="install-method">';
+            exampleHTML += '<div class="method-name">' + phpdoc.example.title + '</div>';
+            exampleHTML += '<div class="code-block">' + escapeHtml(phpdoc.example.code) + '</div>';
+            exampleHTML += '<div class="method-note" style="white-space: pre-line; margin-top: 20px;">';
+            exampleHTML += '<strong>📚 Generated Documentation Includes:</strong>\n\n' + phpdoc.example.generated;
+            exampleHTML += '\n\n<strong>📂 Output Files:</strong>';
+            for (var i = 0; i < phpdoc.example.output_files.length; i++) {
+                exampleHTML += '\n• ' + phpdoc.example.output_files[i];
+            }
+            exampleHTML += '</div></div>';
+            document.getElementById('phpdoc-example').innerHTML = exampleHTML;
+            
+            // Config
+            var configHTML = '<div class="install-method">';
+            configHTML += '<div class="method-name">' + phpdoc.config.title + '</div>';
+            configHTML += '<p style="margin-bottom: 15px;">' + phpdoc.config.description + '</p>';
+            configHTML += '<div class="code-block">' + escapeHtml(phpdoc.config.code) + '</div>';
+            configHTML += '<div class="method-note">📝 ' + phpdoc.config.usage + '</div>';
+            configHTML += '</div>';
+            document.getElementById('phpdoc-config').innerHTML = configHTML;
+        }
+
+        // Display workflow section
+        function displayWorkflow() {
+            var workflow = toolsData.workflow;
+            var html = '<div class="workflow-title">' + workflow.title + '</div>';
+            html += '<div class="workflow-steps">';
+            
+            for (var i = 0; i < workflow.steps.length; i++) {
+                var step = workflow.steps[i];
+                html += '<div class="workflow-step">';
+                html += '<div class="step-number">' + step.step + '</div>';
+                html += '<div class="step-content">';
+                html += '<div class="step-action">' + step.action + '</div>';
+                if (step.command) {
+                    html += '<div class="step-command">$ ' + step.command + '</div>';
+                }
+                html += '<div class="step-desc">' + step.description + '</div>';
+                html += '</div>';
+                html += '</div>';
+            }
+            
+            html += '</div>';
+            document.getElementById('workflow-section').innerHTML = html;
+        }
+
+        // Tab switching function
+        function showTab(tabName) {
+            // Hide all tab contents
+            var contents = document.querySelectorAll('.tab-content');
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].classList.remove('active');
+            }
+            
+            // Remove active class from all buttons
+            var buttons = document.querySelectorAll('.tab-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Helper function to escape HTML
+        function escapeHtml(text) {
+            var div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Load data when page loads
+        window.onload = function() {
+            loadToolsData();
+        };
+    </script>
+</body>
+</html>

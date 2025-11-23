@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<http_status_codes>
+    <!-- 1xx: Informational - Request received, continuing process -->
+    <category name="1xx - Informational">
+        <status>
+            <code>100</code>
+            <name>Continue</name>
+            <description>The server has received the request headers and the client should proceed to send the request body.</description>
+        </status>
+        <status>
+            <code>101</code>
+            <name>Switching Protocols</name>
+            <description>The requester has asked the server to switch protocols and the server has agreed to do so.</description>
+        </status>
+        <status>
+            <code>102</code>
+            <name>Processing</name>
+            <description>The server has received and is processing the request, but no response is available yet.</description>
+        </status>
+    </category>
+
+    <!-- 2xx: Success - The action was successfully received, understood, and accepted -->
+    <category name="2xx - Success">
+        <status>
+            <code>200</code>
+            <name>OK</name>
+            <description>Standard response for successful HTTP requests. The actual response will depend on the request method used.</description>
+        </status>
+        <status>
+            <code>201</code>
+            <name>Created</name>
+            <description>The request has been fulfilled and resulted in a new resource being created.</description>
+        </status>
+        <status>
+            <code>202</code>
+            <name>Accepted</name>
+            <description>The request has been accepted for processing, but the processing has not been completed.</description>
+        </status>
+        <status>
+            <code>204</code>
+            <name>No Content</name>
+            <description>The server successfully processed the request but is not returning any content.</description>
+        </status>
+    </category>
+
+    <!-- 3xx: Redirection - Further action needs to be taken to complete the request -->
+    <category name="3xx - Redirection">
+        <status>
+            <code>301</code>
+            <name>Moved Permanently</name>
+            <description>This and all future requests should be directed to the given URI (permanent redirect).</description>
+        </status>
+        <status>
+            <code>302</code>
+            <name>Found</name>
+            <description>The resource is temporarily located at a different URI (temporary redirect).</description>
+        </status>
+        <status>
+            <code>304</code>
+            <name>Not Modified</name>
+            <description>The resource has not been modified since the last request, so cached version can be used.</description>
+        </status>
+        <status>
+            <code>307</code>
+            <name>Temporary Redirect</name>
+            <description>The request should be repeated with another URI but future requests should still use the original URI.</description>
+        </status>
+    </category>
+
+    <!-- 4xx: Client Error - The request contains bad syntax or cannot be fulfilled -->
+    <category name="4xx - Client Error">
+        <status>
+            <code>400</code>
+            <name>Bad Request</name>
+            <description>The server cannot process the request due to malformed syntax or invalid request message.</description>
+        </status>
+        <status>
+            <code>401</code>
+            <name>Unauthorized</name>
+            <description>Authentication is required and has failed or has not been provided.</description>
+        </status>
+        <status>
+            <code>403</code>
+            <name>Forbidden</name>
+            <description>The server understood the request but refuses to authorize it.</description>
+        </status>
+        <status>
+            <code>404</code>
+            <name>Not Found</name>
+            <description>The requested resource could not be found on the server.</description>
+        </status>
+        <status>
+            <code>405</code>
+            <name>Method Not Allowed</name>
+            <description>The request method is not supported for the requested resource.</description>
+        </status>
+        <status>
+            <code>408</code>
+            <name>Request Timeout</name>
+            <description>The server timed out waiting for the request from the client.</description>
+        </status>
+        <status>
+            <code>429</code>
+            <name>Too Many Requests</name>
+            <description>The user has sent too many requests in a given amount of time (rate limiting).</description>
+        </status>
+    </category>
+
+    <!-- 5xx: Server Error - The server failed to fulfill a valid request -->
+    <category name="5xx - Server Error">
+        <status>
+            <code>500</code>
+            <name>Internal Server Error</name>
+            <description>A generic error message when the server encounters an unexpected condition.</description>
+        </status>
+        <status>
+            <code>501</code>
+            <name>Not Implemented</name>
+            <description>The server does not support the functionality required to fulfill the request.</description>
+        </status>
+        <status>
+            <code>502</code>
+            <name>Bad Gateway</name>
+            <description>The server received an invalid response from an upstream server while acting as a gateway.</description>
+        </status>
+        <status>
+            <code>503</code>
+            <name>Service Unavailable</name>
+            <description>The server is currently unable to handle the request due to temporary overload or maintenance.</description>
+        </status>
+        <status>
+            <code>504</code>
+            <name>Gateway Timeout</name>
+            <description>The server did not receive a timely response from an upstream server.</description>
+        </status>
+    </category>
+</http_status_codes>
